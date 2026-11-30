@@ -1,6 +1,6 @@
 ---
 title: "Give AI a Desk, Not a Question: The Setup That Stops You Re-explaining Yourself"
-published: "2026-11-26"
+published: "2026-11-30"
 author: "Andy Carroll"
 format: "article"
 tags: ["Capability", "Workflows", "Leadership"]
