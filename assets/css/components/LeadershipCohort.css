@@ -1268,7 +1268,7 @@
   .ax-lc-page dialog { display: none !important; }
 
   .ax-lc-page .ax-lc-print-only { display: block; margin: var(--space-6) 0 0; color: var(--fg-1); font-weight: var(--fw-semibold); }
-  .ax-lc-join .ax-lc-print-only { color: var(--fg-on-dark); }
+  .ax-lc-join .ax-lc-print-only { margin-top: var(--space-3); color: var(--fg-on-dark); }
 
   .ax-lc-page .reveal {
     opacity: 1 !important;
@@ -1287,6 +1287,10 @@
   .ax-lc-voices,
   .ax-lc-founders,
   .ax-lc-join { padding: var(--space-8) 0; }
+
+  .ax-lc-join__grid { gap: var(--space-4); }
+  .ax-lc-join__row { padding-block: var(--space-2); }
+  .ax-lc-joinsteps { margin-top: var(--space-4); }
 
   .ax-lc-peer-card,
   .ax-lc-week,
