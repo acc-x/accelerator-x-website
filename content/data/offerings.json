@@ -37,11 +37,11 @@
         {
           "key": "phase-0",
           "name": "Phase 0",
-          "tagline": "Two weeks to clarity.",
-          "format": "3 workshops (Exec DOTS 2.5-3hr; Team Activation 2.5hr in groups of ~20-25, max 30, multiple sessions for larger orgs; Team-level DOTS) + 1 strategy playback",
-          "duration": "2 weeks",
+          "tagline": "Four sessions to clarity.",
+          "format": "3 workshops (Exec DOTS 3hr; Team Activation 2.5hr in groups of ~20-25, max 30, multiple sessions for larger orgs; Team-level DOTS) + 1 strategy playback",
+          "duration": "as little as 2 weeks, paced by your team's availability",
           "price_from_gbp": 5000,
-          "price_note": "from £5,000 (the floor; £5k-£9k typical); confirmed 2026-06-14",
+          "price_note": "from £5,000 as a single piece of work; sessions and activities are never sold separately. Cancel after session 1 for a full refund, no obligation, no questions asked; keep all material shared and created. Continuing past session 1 commits you to all four sessions, with no refund.",
           "reconcile": false
         },
         {
@@ -95,11 +95,10 @@
       "one_liner": "A leadership team that moves together.",
       "format": "bi-weekly half-days, on-site",
       "duration": "8 weeks",
-      "price_from_gbp": 14000,
       "price_per_head_gbp": 2000,
       "price_per_person_from_gbp": 1750,
-      "price_model": "base £14,000 up to 8 people (£1,750/person at 8); +£2,000 per person above 8; max 12 in the group (range £14k-£22k)",
-      "price_note": "Repriced 2026-06-24 (Andy): base £14k up to 8 (was £15k/≤6); £1,750/person at 8 is the lowest per-person entry across Door 2 — anchors the What We Do hub card.",
+      "price_model": "from £1,750/person, minimum 8 at that rate; +£2,000 per person above 8, max 12",
+      "price_note": "Smaller groups pay more per person; ask us.",
       "reconcile": false
     },
     {
@@ -113,13 +112,13 @@
       "status": "live",
       "flagship": true,
       "slug": "/what-we-do/leadership-cohort/",
-      "audience": "Senior leaders from non-competing companies (limited places, vetted).",
+      "audience": "10 to 12 business leaders from different firms, up to 3 from the same business (limited places, vetted for non-competing firms).",
       "one_liner": "Build your own AI Chief of Staff in eight weeks, with peers.",
-      "format": "90-min live weekly session on video call; one 3-hour in-person session in week 5 (venue and date to be confirmed); a small room (range of 10 to 15 expected, never a promised number), non-competing; three months of community access included",
+      "format": "seven 90-minute live video sessions; one 3-hour in-person session in week 5 (venue and date to be confirmed); three months of community access included",
       "duration": "8 weeks",
       "price_from_gbp": 3000,
-      "price_unit": "per place",
-      "price_note": "Updated 2026-11-10 (Andy, #203): January cohort has the same format as Cohort 3; the page now follows the Cohort 3 brochure, minus its Cohort 3 dates and its '12 places'. Updated 2026-11-10 (Andy, #145): C3 has started; the next cohort runs in early January 2027, date to be confirmed. Superseded 2026-10-15 (Andy, #178): C3 starts early November 2026 and runs to Christmas, exact dates to confirm (the C3 brochure is canonical for dates). Updated 2026-10-08 (Andy): C3 never started on 21 September; it is open and filling. Price per 2026-09-04 (Andy): the next cohort (C3) prices at £3,000 per place, superseding the £3,500 figure confirmed 2026-06-13.",
+      "price_unit": "per person",
+      "price_note": "£3,000 per person standard; ask us for the multi-person discount for more than one person from the same business. The lowest-cost way in. Updated 2026-11-10 (Andy, #203): January cohort has the same format as Cohort 3; the page now follows the Cohort 3 brochure, minus its Cohort 3 dates and its '12 places'. Updated 2026-11-10 (Andy, #145): C3 has started; the next cohort runs in early January 2027, date to be confirmed. Superseded 2026-10-15 (Andy, #178): C3 starts early November 2026 and runs to Christmas, exact dates to confirm (the C3 brochure is canonical for dates). Updated 2026-10-08 (Andy): C3 never started on 21 September; it is open and filling. Price per 2026-09-04 (Andy): the next cohort (C3) prices at £3,000 per place, superseding the £3,500 figure confirmed 2026-06-13.",
       "reconcile": false
     },
     {
