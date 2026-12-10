@@ -23,6 +23,7 @@ const PAGES = [
   { template: '_templates/talks-events.html', output: 'talks-events/index.html' },
   // Funnel pages — conversion-engineered landing pages, separate from offering detail pages
   { template: '_templates/programmes/leadership-cohort.html', output: 'programmes/leadership-cohort/index.html' },
+  { template: '_templates/programmes/us-wealth.html', output: 'programmes/us-wealth/index.html' },
 ];
 
 function main() {
