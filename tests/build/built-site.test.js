@@ -37,6 +37,20 @@ test('insights hub and articles render footer and author card', () => {
   assertIncludes(article, 'Co-founder', 'Insights article author role missing.');
 });
 
+test('US wealth landing page is unlisted and uses the existing contact flow', () => {
+  const route = '/programmes/us-wealth/';
+  const page = read('programmes/us-wealth/index.html');
+  const main = page.match(/<main\b[\s\S]*?<\/main>/)?.[0];
+  assertIncludes(page, '<html lang="en-US">', 'US page language missing.');
+  assertIncludes(page, '<meta name="robots" content="noindex, follow" />', 'US page must stay out of search during review.');
+  assertIncludes(page, `rel="canonical" href="https://accelerator-x.ai${route}"`, 'US page canonical URL missing.');
+  assertIncludes(main, 'Family offices</h3>', 'Family-office workflow section missing.');
+  assertIncludes(main, 'Wealth managers and RIAs</h3>', 'RIA workflow section missing.');
+  assertIncludes(main, 'href="/contact/"', 'Primary CTA must route to the existing contact page.');
+  assert.ok(!read('sitemap.xml').includes(route), 'US page must stay out of the sitemap during review.');
+  assert.ok(!read('_templates/components/Nav.html').includes(route), 'US page must stay out of the global nav during review.');
+});
+
 test('legal pages carry the legal identity', () => {
   // privacy.html / terms.html are rendered from legal/*.md by build-legal-pages.js (#87);
   // compare on text so inline markup (bold, links) does not matter.
