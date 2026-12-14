@@ -554,7 +554,8 @@ function checkNoOfferingDrift() {
 // Check 12: match font declarations and asset URLs, not articles about Aptos.
 function usesRetiredFont(css) {
   const active = css.replace(/\/\*[\s\S]*?\*\//g, '');
-  return /(?:\bfont(?:-family)?|--font-[\w-]+)\s*:[^;{}]*\baptos\b|url\([^)]*aptos/i.test(active);
+  return /(?:\bfont(?:-family)?|--font-[\w-]+)\s*:[^;{}]*\baptos\b/i.test(active)
+    || /(?:\bsrc\s*:|@import\s+)[^;{}]*aptos/i.test(active);
 }
 
 function hasRetiredFontMarkup(html) {
