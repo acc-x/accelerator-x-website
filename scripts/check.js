@@ -551,6 +551,44 @@ function checkNoOfferingDrift() {
   if (clean) pass('Offerings derive from offerings.json — no hardcoded prices or dead offers');
 }
 
+// Check 12: match font declarations and asset URLs, not articles about Aptos.
+function usesRetiredFont(css) {
+  const active = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  return /(?:\bfont(?:-family)?|--font-[\w-]+)\s*:[^;{}]*\baptos\b/i.test(active)
+    || /(?:\bsrc\s*:|@import\s+)[^;{}]*aptos/i.test(active);
+}
+
+function hasRetiredFontMarkup(html) {
+  for (const [, css] of html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) {
+    if (usesRetiredFont(css)) return true;
+  }
+  for (const [tag] of html.matchAll(/<[a-z][^>]*>/gi)) {
+    if (!/aptos/i.test(tag)) continue;
+    const attrs = Object.create(null);
+    for (const [, name, double, single, bare] of tag.matchAll(/\s([\w-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)) {
+      attrs[name.toLowerCase()] = double ?? single ?? bare;
+    }
+    if (attrs.style && usesRetiredFont(attrs.style)) return true;
+    if (!/^<link\s/i.test(tag) || !/aptos/i.test(attrs.href || '')) continue;
+    const rel = (attrs.rel || '').toLowerCase().split(/\s+/);
+    if (rel.includes('stylesheet') || (rel.includes('preload') && /^(font|style)$/i.test(attrs.as))) return true;
+  }
+  return false;
+}
+
+function checkRetiredFonts() {
+  console.log('\n[12] No retired fonts or references in the built site');
+  for (const file of filesIn('assets/fonts')) {
+    if (/aptos/i.test(file)) fail(`${file} — retired Aptos font file`);
+  }
+  for (const file of ['styles.css', ...filesIn('assets/css', '.css')]) {
+    if (usesRetiredFont(readFile(file))) fail(`${file} — retired Aptos font in stylesheet`);
+  }
+  for (const file of builtHtmlFiles()) {
+    if (hasRetiredFontMarkup(stripHtmlComments(readFile(file)))) fail(`${file} — retired Aptos font in markup`);
+  }
+}
+
 // ── Main ──────────────────────────────────────────────────────────────────────
 
 function main() {
@@ -570,6 +608,7 @@ function main() {
   checkNoHardcodedSiteUrls();
   checkNoOfferingDrift();
   checkNoAmberText();
+  checkRetiredFonts();
 
   console.log('\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
 

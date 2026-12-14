@@ -24,7 +24,7 @@
 - Build plan: `docs/design_handoff_website_rebuild/README.md` · design system: `…/design-system/DESIGN.md` · wireframes: `…/wireframes/`
 - Built through Phase 2 Wave D + Phase 3 page assembly (4 inner pages live: `/what-we-do`, `/how-we-work`, `/about`, `/contact`). Component-level detail in `CHANGELOG.md` + `.claude/sessions/`.
 
-**Last session:** 2026-11-12 — Cleared the audit and backlog items (#191 to #197, then #198, #200, #202), rebuilt the cohort page from the Cohort 3 brochure with a printed PDF (#203, #207, #209, #211), moved privacy and terms onto the v2 design and published the current legal text (#87, #214), and fixed what Devin raised after merge (#216).
+**Last session:** 2026-12-14 — Removed the six retired Aptos files and their legacy rules, kept Figtree and system text in place, and added a regression check for font assets, CSS and built pages.
 
 **Earlier (2026-10-15):** Shipped the on-page cohort application (#172, PR #181, live on production): applicants apply in a pop-up on /what-we-do/leadership-cohort/ and land in Airtable Coaching Enrollments with consent and C4/C3 survey questions, plus a Slack ping; general apply form signposts to it (#177); C3 dates aligned to Toby's brochure (#178).
 

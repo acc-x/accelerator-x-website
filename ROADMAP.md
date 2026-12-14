@@ -105,6 +105,8 @@ transparent, anti-agency positioning.
 
 ## 🟤 DEFERRED (Tech Debt)
 
+- [ ] **Typography at redesign.** Compare the current website pairing (Figtree and system text) with the AX digital pairing (DM Sans and Inter). Decide once in `assets/css/tokens.css` and the design handoff. Check mobile wrapping, legibility, font loading and layout shift across landing pages, articles and forms before switching. Keep the legacy stylesheet free of its own web fonts.
+
 - [ ] Split `styles.css` (1800+ lines) into logical partials — typography, components, layout, utilities
 - [ ] Shared layout ownership cleanup — resolve footer/navigation single-source-of-truth across homepage,
       Insights, and other templates now that homepage shell/fragment architecture is in place
@@ -176,7 +178,7 @@ enough that manual protocol overhead becomes measurable.
 <!-- Session 20260329-180314 logged -->
 
 <!-- SESSION_PROTOCOL:START -->
-- Session ID: 20261112-120340
-- Updated: 2026-11-12T12:03:43.748Z
+- Session ID: 20261214-115932
+- Updated: 2026-12-14T11:59:36.106Z
 - Mode: write
 <!-- SESSION_PROTOCOL:END -->

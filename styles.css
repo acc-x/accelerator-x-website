@@ -2,8 +2,8 @@
    ACCELERATOR X — Design System
    ========================================
 
-   EDIT THIS FILE to change colors, fonts, spacing globally.
-   No need to touch HTML or JavaScript.
+   Legacy defaults. For the site typography edit assets/css/tokens.css
+   and rebuild the bundle with npm run build.
 
    Usage in HTML:
    - Layout: Use Tailwind classes (flex, grid, px-4, etc.)
@@ -11,61 +11,6 @@
    - Typography: Use Tailwind + .font-display
 
    ======================================== */
-
-/* ----------------------------------------
-   0. FONT FACE DECLARATIONS
-   Self-hosted Aptos (Microsoft) — aligns with Accelerator Solutions brand.
-   Weights used on site: 400 (regular), 600 (semibold), 700 (bold).
-   Files live in assets/fonts/ — woff2 only (modern browsers, ~74–79KB each).
-   ---------------------------------------- */
-
-@font-face {
-  font-family: "Aptos";
-  src: url("assets/fonts/Aptos.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Aptos";
-  src: url("assets/fonts/Aptos-Italic.woff2") format("woff2");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Aptos";
-  src: url("assets/fonts/Aptos-SemiBold.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Aptos";
-  src: url("assets/fonts/Aptos-SemiBold-Italic.woff2") format("woff2");
-  font-weight: 600;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Aptos";
-  src: url("assets/fonts/Aptos-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Aptos";
-  src: url("assets/fonts/Aptos-Bold-Italic.woff2") format("woff2");
-  font-weight: 700;
-  font-style: italic;
-  font-display: swap;
-}
 
 /* ----------------------------------------
    1. COLOR TOKENS (change these to rebrand)
@@ -106,11 +51,11 @@
   --color-error: #ef4444;
   --color-star: #f5c542; /* Testimonial star rating gold */
 
-  /* Typography — Aptos (self-hosted, aligns with Accelerator Solutions brand) */
+  /* Legacy fallback only. The site bundle takes typography from assets/css/tokens.css. */
   --font-display:
-    "Aptos", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-body:
-    "Aptos", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   /* Spacing scale (Tailwind-compatible) */
   --space-1: 0.25rem; /* 4px */
