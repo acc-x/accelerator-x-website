@@ -240,3 +240,21 @@ test('check 12 rejects retired fonts, styles and preloads on inner pages', () =>
   }, /retired Aptos font in markup/);
   assertPasses({ 'index.html': '<!-- old Aptos preloads removed --><p>Aptos</p>' });
 });
+
+test('check 12 distinguishes font assets from article slugs and titles', () => {
+  const page = 'insights/articles/what-is-aptos.html';
+  assertPasses({
+    [page]: '<link rel="canonical" href="/insights/articles/what-is-aptos.html">' +
+      '<link rel="stylesheet" title="Aptos" href="/styles.css">' +
+      '<p style="color: inherit" title="Aptos">About Aptos</p>',
+  });
+  for (const markup of [
+    '<link href="/Aptos.css" rel="alternate stylesheet">',
+    "<link href='/fonts/aptos.woff2' AS=font REL=preload>",
+    '<link rel="preload" href="/aptos.css" as="style">',
+    '<style>h1 { font-family: Aptos, sans-serif; }</style>',
+    '<h1 style="font-family: Aptos">Title</h1>',
+  ]) {
+    assertFails({ [page]: markup }, /retired Aptos font in markup/);
+  }
+});
