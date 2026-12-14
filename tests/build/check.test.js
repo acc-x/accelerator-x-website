@@ -1,7 +1,7 @@
 'use strict';
 
 // Fixture tests for scripts/check.js (#134). check.js is the content-honesty and token
-// drift guard (Checks #1-#11) and a silent failure in it would let a clanger through, so
+// drift guard (Checks #1-#12) and a silent failure in it would let a clanger through, so
 // every check gets at least one fixture that must fail, plus a clean tree that must pass.
 //
 // Each test builds a minimal passing tree in a temp dir, mutates one thing, and runs the
@@ -230,4 +230,13 @@ test('check 11 allows amber fills and borders, the text token and text-amber-tex
       '.c { background-color: var(--ax-amber); }\n.d { color: var(--ax-amber-text); }\n',
     '_templates/page.html': '<span class="text-amber-text">Tech</span>\n',
   });
+});
+
+test('check 12 rejects retired fonts, styles and preloads on inner pages', () => {
+  assertFails({ 'assets/fonts/legacy/Aptos-Bold.woff2': '' }, /retired Aptos font file/);
+  assertFails({ 'styles.css': 'body { font-family: "Aptos", sans-serif; }' }, /retired Aptos font in stylesheet/);
+  assertFails({
+    'insights/articles/example.html': '<link rel="preload" href="/assets/fonts/aptos.woff2" as="font">',
+  }, /retired Aptos font in markup/);
+  assertPasses({ 'index.html': '<!-- old Aptos preloads removed --><p>Aptos</p>' });
 });

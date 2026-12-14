@@ -65,7 +65,7 @@ accelerator-x-website/
 
 ### The Variable Bridge
 
-Pencil variables ↔ `styles.css` CSS custom properties. Our token set:
+The legacy variables are in `styles.css`. Use `assets/css/tokens.css` for the website display font.
 
 | Category | CSS variable | Pencil variable |
 |---|---|---|
@@ -75,7 +75,7 @@ Pencil variables ↔ `styles.css` CSS custom properties. Our token set:
 | Muted text | `--color-muted: #64748b` | `$color-muted` |
 | Surface | `--color-surface: #f8fafc` | `$color-surface` |
 | Border | `--color-border: #e2e8f0` | `$color-border` |
-| Font | `--font-display: "Aptos"` | `$font-display` |
+| Font | `--font-display: "Figtree", var(--font-system)` | `$font-display` |
 | Border radius md | `--radius-md: 0.5rem` | `$radius-md` |
 
 When a CSS variable changes, the Pencil variable updates. When a Pencil variable changes, the CSS updates. Neither design nor code leads — they stay in sync.

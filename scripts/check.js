@@ -551,6 +551,25 @@ function checkNoOfferingDrift() {
   if (clean) pass('Offerings derive from offerings.json — no hardcoded prices or dead offers');
 }
 
+// Old comments and editorial copy can mention Aptos. Shipping the face again
+// would reintroduce a separate font source outside the current site tokens.
+function checkRetiredFonts() {
+  console.log('\n[12] No retired fonts or references in the built site');
+  for (const file of filesIn('assets/fonts')) {
+    if (/aptos/i.test(file)) fail(`${file} — retired Aptos font file`);
+  }
+  for (const file of ['styles.css', ...filesIn('assets/css', '.css')]) {
+    const css = readFile(file).replace(/\/\*[\s\S]*?\*\//g, '');
+    if (/\baptos/i.test(css)) fail(`${file} — retired Aptos font in stylesheet`);
+  }
+  for (const file of builtHtmlFiles()) {
+    const html = stripHtmlComments(readFile(file));
+    if (/<(?:link|style)\b[^>]*aptos|<style\b[^>]*>[^<]*aptos|\bstyle=["'][^>]*aptos/i.test(html)) {
+      fail(`${file} — retired Aptos font in markup`);
+    }
+  }
+}
+
 // ── Main ──────────────────────────────────────────────────────────────────────
 
 function main() {
@@ -570,6 +589,7 @@ function main() {
   checkNoHardcodedSiteUrls();
   checkNoOfferingDrift();
   checkNoAmberText();
+  checkRetiredFonts();
 
   console.log('\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
 
