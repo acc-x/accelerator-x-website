@@ -13,6 +13,9 @@ ever-growing agent-context tax. Nothing is deleted, only relocated.
 
 ## [Unreleased]
 
+### Added
+- **Three blog drafts from the bootcamp cohort material, for founder review, not for publishing as is** (2026-11-21): `020-give-ai-a-desk-not-a-question` (Andy), `021-anything-you-explain-to-ai-twice-is-a-job-to-save` (Andy) and `022-check-the-file-not-the-reply` (Toby), dated 17 December 2026, 7 and 14 January 2027 (a week apart, one a week, to be confirmed by the founders). Each carries a house-style inline figure and was checked against the site's existing articles for voice. Written for founders and MDs who have tried AI and stalled, each ending in one thing to do this week and a link to the open cohort page. No participant names, survey figures or course text; each uses one illustrative example. Alongside: a ten-angle shortlist (`docs/marketing/bootcamp-blog-shortlist-2026-11-21.md`) and 120 to 180 word newsletter versions (`docs/marketing/bootcamp-blog-newsletter-drafts-2026-11-21.md`), not wired into anything. Prompted by the 2026-11-20 customer-experience audit finding that the blog went quiet on 6 September and drifted technical. Merging publishes the three articles, so the PR stays draft until the founders have reviewed voice and claims and confirmed the dates.
+
 ### Removed
 - Removed six unused Aptos web fonts and their legacy stylesheet declarations. The site keeps Figtree headings and system body text. A build test checks for reintroduced assets and references.
 
