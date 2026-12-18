@@ -5,11 +5,14 @@
   // All form submissions on the site go through this file.
   // No inline scripts. No exceptions.
   //
-  // Lead capture  (#lead-form)         → POST /.netlify/functions/lead-capture
+  // Lead capture  (#lead-form)         → POST /api/lead-capture
   //                                    → Airtable + Slack #website-leads
   //
-  // Newsletter    (#newsletter-form)   → POST /.netlify/functions/newsletter-subscribe
+  // Newsletter    (#newsletter-form)   → POST /api/newsletter-subscribe
   //                                    → Brevo list #9 + Slack #website-leads
+  //
+  // Both endpoints are rate limited at the Netlify edge (#123): 10 submissions per IP per
+  // 3 minutes. A 429 gets its own message instead of the generic failure copy.
   //
   // Both handlers are independent — either can exist on a page without the other.
   // ============================================================
@@ -32,6 +35,19 @@
     btn.disabled = disabled;
     btn.classList.toggle('opacity-70', disabled);
     if (label) btn.textContent = label;
+  };
+
+  // Edge rate limit (#123): Netlify answers 429 with a platform body, not our JSON, so it
+  // must be recognised before res.json(). Shown instead of the generic failure copy.
+  const RATE_LIMITED_MESSAGE = 'You have sent a few requests in a short time. Please wait a few minutes and try again, or email us at info@accelerator-x.ai';
+
+  const rejectIfRateLimited = (res) => {
+    if (res.status === 429) {
+      const err = new Error('Rate limited');
+      err.rateLimited = true;
+      throw err;
+    }
+    return res;
   };
 
   const showError = (el, message) => {
@@ -63,13 +79,6 @@
       track('apply_form_start', { location: leadSource });
     }, { once: false });
 
-    const normaliseWebsite = () => {
-      const f = leadForm.querySelector('input[name="website"]');
-      if (f && f.value.trim() && !f.value.trim().match(/^https?:\/\//)) {
-        f.value = `https://${f.value.trim()}`;
-      }
-    };
-
     const showLeadSuccess = () => {
       leadForm.classList.add('hidden');
       if (!leadSuccess) return;
@@ -93,12 +102,8 @@
       if (isSubmitting.get(leadForm)) return;
 
       // Form carries `novalidate` (suppresses the browser's implicit validate-on-submit)
-      // so custom JS controls exactly when validation runs — but nothing ever called it,
-      // so every `required` attribute in the markup was decorative. Must run after
-      // normaliseWebsite() so a bare domain ("acme.com") gets its https:// prefix before
-      // the type="url" constraint checks it, not before.
-      normaliseWebsite();
-
+      // so custom JS controls exactly when validation runs: without this call every
+      // `required` attribute in the markup would be decorative.
       if (!leadForm.checkValidity()) {
         leadForm.reportValidity();
         return;
@@ -109,7 +114,7 @@
 
       const btn          = leadForm.querySelector('button[type="submit"]');
       const originalLabel = btn ? btn.textContent : '';
-      setSubmitState(btn, { disabled: true, label: 'Submitting...' });
+      setSubmitState(btn, { disabled: true, label: 'Sending…' });
 
       const formData = new FormData(leadForm);
       const payload = {
@@ -117,9 +122,11 @@
         name: formData.get('name'),
         email: formData.get('email'),
         company: formData.get('company'),
-        website: formData.get('website'),
-        role: formData.get('role'),
-        timeline: formData.get('timeline'),
+        // website, role, timeline and interest are no longer on the form (#222); they post
+        // as empty strings so the payload shape stays stable for lead-capture.js.
+        website: formData.get('website') || '',
+        role: formData.get('role') || '',
+        timeline: formData.get('timeline') || '',
         problem: formData.get('problem') || '',
         interest: formData.get('interest') || leadForm.dataset.interest || '',
         source: formData.get('source') || leadForm.dataset.source || '',
@@ -128,22 +135,21 @@
         consent_timestamp: new Date().toISOString()
       };
 
-      fetch('/.netlify/functions/lead-capture', {
+      fetch('/api/lead-capture', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       })
+        .then(rejectIfRateLimited)
         .then((res) => res.json())
         .then((data) => {
           if (data.error) throw new Error(data.error);
-          // Conversion event — non-PII context only (timeline/interest/source).
-          // NB: timeline + interest are select-dropdown values, so safe to send. If either
-          // ever becomes a free-text field, drop it here — never send free-text (PII risk).
-          track('apply_form_submit', {
-            timeline: payload.timeline || '',
-            interest: payload.interest || '',
-            location: leadSource
-          });
+          // The function answers 200 {skipped} when it drops a submission (blank required field,
+          // malformed email). Only 'spam' (the honeypot) is deliberately silent; anything else
+          // must not show "Thanks", or the visitor believes a message was sent that was not.
+          if (data.skipped && data.skipped !== 'spam') throw new Error(`Submission skipped: ${data.skipped}`);
+          // Conversion event: where the form lives, nothing the visitor typed.
+          track('apply_form_submit', { location: leadSource });
           showLeadSuccess();
         })
         .catch((err) => {
@@ -151,7 +157,9 @@
           // info@ is the consolidated public contact route (B5, 2026-07-13) — hello@ exists
           // but is unmonitored as a published channel. The {{site:INFO_EMAIL}} token can't
           // reach here: token resolution runs on templates only, not assets/js.
-          showError(leadError, 'There was an error submitting your application. Please try again or email us at info@accelerator-x.ai');
+          showError(leadError, err.rateLimited
+            ? RATE_LIMITED_MESSAGE
+            : 'Something went wrong sending your message. Please try again, or email us at info@accelerator-x.ai');
           setSubmitState(btn, { disabled: false, label: originalLabel });
         })
         .finally(() => {
@@ -178,6 +186,7 @@
     const scope   = form.closest('.ax-newsletter') || form.parentElement;
     const success = scope ? scope.querySelector('.ax-newsletter__status--success') : null;
     const error   = scope ? scope.querySelector('.ax-newsletter__status--error') : null;
+    let defaultErrorText = null;
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -202,11 +211,12 @@
       setHidden(error, true);
       setSubmitState(btn, { disabled: true, label: 'Subscribing…' });
 
-      fetch('/.netlify/functions/newsletter-subscribe', {
+      fetch('/api/newsletter-subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, source: form.dataset.newsletterSource || 'newsletter_form' }),
       })
+        .then(rejectIfRateLimited)
         .then((res) => res.json())
         .then((data) => {
           if (data.success) {
@@ -220,6 +230,12 @@
         .catch((err) => {
           console.error('Newsletter form error:', err);
           setSubmitState(btn, { disabled: false, label: originalLabel });
+          // Keep the template's own failure copy as the default; only a 429 swaps it.
+          const errorText = error ? (error.querySelector('p') || error) : null;
+          if (errorText) {
+            if (defaultErrorText === null) defaultErrorText = errorText.textContent;
+            errorText.textContent = err.rateLimited ? RATE_LIMITED_MESSAGE : defaultErrorText;
+          }
           setHidden(error, false);
         })
         .finally(() => {

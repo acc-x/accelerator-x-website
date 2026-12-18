@@ -29,8 +29,8 @@ rendering. Every page is pre-built HTML served directly from the repo root via N
 | Content Hub | Markdown → static HTML via `scripts/build-hub.js` |
 | Testimonials | JSON → HTML via `scripts/build-testimonials.js` |
 | Hero media | Config-driven cycling via `scripts/build-hero-media.js` |
-| Newsletter capture | Direct JSON POST → `netlify/functions/newsletter-subscribe.js` → Brevo list #9 + Slack `#website-leads` |
-| Lead applications | Apply form POST → `netlify/functions/lead-capture.js` → Airtable CRM + Slack `#website-leads` |
+| Newsletter capture | Direct JSON POST → `netlify/lib/newsletter-subscribe.js` → Brevo list #9 + Slack `#website-leads` |
+| Lead applications | Apply form POST → `netlify/lib/lead-capture.js` → Airtable CRM + Slack `#website-leads` |
 | Analytics | PostHog (`assets/js/analytics.js`) — cookieless, all pages |
 | Hosting | Netlify — auto-deploys from `main`; pre-built artefacts committed |
 
@@ -259,7 +259,7 @@ Update `CLAUDE.md` (or the relevant `.claude/rules/` file) when workflow or poli
 <!-- Session 20260329-180314 logged -->
 
 <!-- SESSION_PROTOCOL:START -->
-- Session ID: 20261112-120340
-- Updated: 2026-11-12T12:03:43.750Z
+- Session ID: 20261214-115932
+- Updated: 2026-12-14T11:59:36.107Z
 - Mode: write
 <!-- SESSION_PROTOCOL:END -->

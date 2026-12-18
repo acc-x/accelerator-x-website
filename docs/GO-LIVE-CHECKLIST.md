@@ -94,7 +94,7 @@ Component: `_templates/components/ProofRow.html`
 - `[x]` Hero risk-note "Phase 0 from £5,000 · 2 weeks" — now token-driven from Canon (£5k locked); founder sign-off pending §11
 - `[ ]` Hero chip: "Now taking on new clients · Q3 2026" — confirm this is accurate at launch date
 - `[x]` Process timeline "Phase 1 from £20,000" — now token-driven from Canon (£20k locked); founder sign-off pending §11
-- `[ ]` ApplyForm SLA: "Average response time: 2 business days" — accurate?
+- `[x]` ApplyForm SLA: now "We reply within 1 business day." (#222), matching the confirmed 1-business-day reply time
 - `[ ]` CTABand: "Real reply within a week" — accurate SLA?
 - `[ ]` Confirm no `priceRange` in JSON-LD remains the right decision (noted in CLAUDE.md)
 
@@ -190,7 +190,7 @@ Placeholder and unverified copy introduced in Phase 3 page assembly (2026-05-17)
 - `[x]` "What we do" → `/what-we-do/` built ✅
 - `[x]` "How we work" → `/how-we-work/` built ✅
 - `[x]` "Insights" → `/insights/` — hub page built ✅
-- `[ ]` "Quiz" → `quiz.accelerator-x.ai` live? — HTTP answers with a 302 but HTTPS couldn't be verified from the build sandbox (2026-06-13); confirm in a browser before launch
+- `[ ]` "AI assessment" → `quiz.accelerator-x.ai` live? — HTTP answers with a 302 but HTTPS couldn't be verified from the build sandbox (2026-06-13); confirm in a browser before launch
 - `[x]` Logo → `/` — confirmed 2026-06-13
 - `[x]` Nav CTA "Apply to work with us" → `/contact/` — confirmed 2026-06-13 in desktop bar + mobile drawer (`Nav.html`)
 - `[x]` `/contact/` in nav — resolved by IA ruling 2026-06-13: Contact via CTA only; **About** added to nav instead (#33)
@@ -207,8 +207,8 @@ Placeholder and unverified copy introduced in Phase 3 page assembly (2026-05-17)
 
 ### 2c — CTAs throughout
 
-- `[ ]` Hero "Apply to work with us" → `#apply` resolves on same page
-- `[ ]` CTABand "Apply to work with us" → `/#apply` resolves from any inner page
+- `[ ]` Hero "Talk to us" → `#apply` resolves on same page
+- `[ ]` CTABand "Talk to us" → `/contact/` resolves from any inner page
 - `[ ]` ProofRow case studies link commented out — restore when `/case-studies/` is live
 - `[ ]` Andy's writing link → `/insights/` correct destination
 
@@ -225,7 +225,9 @@ Test each form with a real submission on the Netlify preview URL (not localhost)
 
 ### 3a — ApplyForm (`#apply-form`)
 
-Target: `/.netlify/functions/lead-capture`
+Target: `/api/lead-capture`
+
+> **#123 (2026-11-26):** both form routes moved to `/api/*` behind a Netlify rate limit. The PR #238 preview was checked for routing, the 429 and the 404 on the old URLs using malformed payloads only. The passes below pre-date the move: **a real submission through each form (Airtable row, Brevo contact, Slack ping) still needs one run after merge**, then delete the test records.
 
 - `[x]` Submits without JS errors — verified 2026-06-27 (B7)
 - `[x]` Success state displays correctly — verified (B7)
@@ -259,13 +261,13 @@ Target: `/.netlify/functions/lead-capture`
 - `[x]` No fields silently dropped — `Source` shows "Accelerator X Website" (no hyphen — fixed 2026-07-14, see CHANGELOG; the hyphenated form was a live bug that failed every Airtable write) and the record is otherwise complete.
 - `[ ]` Function logs (Netlify) show the Airtable insert returned 200, not an "unknown field name" error.
 
-**Fail = NO-GO.** Most likely cause if it fails: a field name in [`netlify/functions/lead-capture.js`](netlify/functions/lead-capture.js) drifted from the Airtable field name. Reconcile names, redeploy preview, re-run.
+**Fail = NO-GO.** Most likely cause if it fails: a field name in [`netlify/lib/lead-capture.js`](netlify/lib/lead-capture.js) drifted from the Airtable field name. Reconcile names, redeploy preview, re-run.
 
 _Cleanup: delete the test record after the run._
 
 ### 3b — Newsletter subscribe (footer + inline)
 
-Target: `/.netlify/functions/newsletter-subscribe`
+Target: `/api/newsletter-subscribe`
 
 - `[ ]` Submits without errors
 - `[ ]` Success state displays

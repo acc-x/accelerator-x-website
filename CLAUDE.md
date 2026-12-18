@@ -24,7 +24,7 @@
 - Build plan: `docs/design_handoff_website_rebuild/README.md` · design system: `…/design-system/DESIGN.md` · wireframes: `…/wireframes/`
 - Built through Phase 2 Wave D + Phase 3 page assembly (4 inner pages live: `/what-we-do`, `/how-we-work`, `/about`, `/contact`). Component-level detail in `CHANGELOG.md` + `.claude/sessions/`.
 
-**Last session:** 2026-11-12 — Cleared the audit and backlog items (#191 to #197, then #198, #200, #202), rebuilt the cohort page from the Cohort 3 brochure with a printed PDF (#203, #207, #209, #211), moved privacy and terms onto the v2 design and published the current legal text (#87, #214), and fixed what Devin raised after merge (#216).
+**Last session:** 2026-12-14 — Removed the six retired Aptos files and their legacy rules, kept Figtree and system text in place, and added a regression check for font assets, CSS and built pages.
 
 **Earlier (2026-10-15):** Shipped the on-page cohort application (#172, PR #181, live on production): applicants apply in a pop-up on /what-we-do/leadership-cohort/ and land in Airtable Coaching Enrollments with consent and C4/C3 survey questions, plus a Slack ping; general apply form signposts to it (#177); C3 dates aligned to Toby's brochure (#178).
 
@@ -87,7 +87,7 @@ v2 shipped as **one full cutover, not piecemeal** — `main` was fast-forwarded 
 
 - **`rebuild/v2` ships as a full cutover, not piecemeal** — switch `main` to v2 once milestone blockers clear. No long-lived unshipped branches: every session ends in a deploy (preview at minimum) or an explicitly tracked carry. Work tracked as GitHub Issues under "v2 Cutover".
 - **Newsletter sending domain:** `mail.accelerator-x.ai` — authenticated; sender `newsletter@mail.accelerator-x.ai`
-- **Newsletter forms:** bypass Netlify Forms → `/.netlify/functions/newsletter-subscribe` → Brevo API direct
+- **Newsletter forms:** bypass Netlify Forms → `/api/newsletter-subscribe` → Brevo API direct
 - **Repo is public** — no secrets in codebase; all credentials in Netlify env vars
 - **GitHub branch protection** — classic protection on `main`; 3 required status checks, named by *job* (what the Checks tab and branch protection show), not by workflow file: `Build passes` and `Standards check passes` (both in the **Standards** workflow), and `CHANGELOG updated with code changes` (in the **Doc Freshness** workflow). A PR also shows non-required signals (`ROADMAP has no stale [x] items in NOW section`, `npm audit (high+)`). Verify with `gh api repos/acc-x/accelerator-x-website/branches/main/protection --jq .required_status_checks.contexts`.
 - **PR flow, not direct commits** (ratified by merging the 2026-08-21 operating-model PR; supersedes "Direct commits to `main` — no PRs until a second collaborator joins"): the second collaborator *did* join — agents. Changes land on short-lived branches (`fix/*`, `batch/*`, `issue-*`, `claude/*`…) → PR into `main` behind the 3 required checks. The old decision's trigger condition was met, not reversed. Exception unchanged: if production is actively broken, a hotfix may land on `main` directly.
