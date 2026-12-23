@@ -13,6 +13,10 @@ ever-growing agent-context tax. Nothing is deleted, only relocated.
 
 ## [Unreleased]
 
+### Changed
+
+- Phase 0 now includes the client's AI tool set-up: their chosen tool or tools (ChatGPT, Claude, Microsoft Copilot or a mix), on the right tier and configured. Offer canon v0.15, `offerings.json`, the Company Enablement page and `llms.txt` say so. The canon also records that the published price stays "from £5,000 + VAT" with no ceiling, asterisk or separate remote and in-person price (#244).
+
 ### Removed
 - Removed six unused Aptos web fonts and their legacy stylesheet declarations. The site keeps Figtree headings and system body text. A build test checks for reintroduced assets and references.
 
