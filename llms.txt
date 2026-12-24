@@ -17,7 +17,10 @@ Two ways in:
 - **For your business:** [Company Enablement](https://accelerator-x.ai/what-we-do/company-enablement/).
   How a company moves with us: everyone starts at Phase 0. From £5,000, sold as a
   single piece of work; sessions and activities are never sold separately. It takes
-  as little as 2 weeks, paced by your team's availability.
+  as little as 2 weeks, paced by your team's availability. It includes making
+  sure you have chosen your primary AI tool or tools (ChatGPT, Claude, Microsoft
+  Copilot or a mix), are on the right tier, and have them set up and configured
+  correctly.
 - **For yourself or your leadership team:** Leadership AI Coaching, in three formats:
   - [1:1 Exec AI Fast Track Coaching](https://accelerator-x.ai/what-we-do/senior-leader-acceleration/):
     a bespoke 8-week 1:1 AI sprint with a founder.

@@ -2256,6 +2256,9 @@ a:not(.btn):hover { color: var(--action-accent); }
   .ax-ce-deliverables { grid-template-columns: repeat(4, 1fr); }
 }
 
+/* The odd fifth tile spans the row so it is not left orphaned in either grid. */
+.ax-ce-deliverables__wide { grid-column: 1 / -1; }
+
 .ax-deliverable--check { gap: var(--space-3); }
 
 .ax-deliverable__check {

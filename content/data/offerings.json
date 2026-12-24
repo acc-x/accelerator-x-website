@@ -3,7 +3,7 @@
     "purpose": "Machine-readable source of truth for AX offerings. The website derives names, prices, durations and one-liners from this file. Do not hardcode these values in templates — use the build to inject them.",
     "source_of_truth": "docs/business-context/offer-canon.md",
     "version": "1.0",
-    "last_updated": "2026-07-13",
+    "last_updated": "2026-12-23",
     "phase_5_note": "Site now derives from this file via {{offering:KEY.field}} tokens (Phase 5, #57). Display names renamed; URL slugs/keys deliberately kept unchanged (no redirects). Check #10 enforces no drift.",
     "status_values": ["live", "planned", "retired-for-v2"],
     "vat": "All prices quoted +VAT (exclusive) — UK B2B norm; VAT-registered clients reclaim it. One site-wide footnote covers international (B2B place-of-supply: non-UK businesses not charged UK VAT). Decided 2026-06-14.",
@@ -40,8 +40,9 @@
           "tagline": "Four sessions to clarity.",
           "format": "3 workshops (Exec DOTS 3hr; Team Activation 2.5hr in groups of ~20-25, max 30, multiple sessions for larger orgs; Team-level DOTS) + 1 strategy playback",
           "duration": "as little as 2 weeks, paced by your team's availability",
+          "tool_setup": "Your primary AI tool or tools chosen (ChatGPT, Claude, Microsoft Copilot or a mix), on the right tier, and set up and configured correctly.",
           "price_from_gbp": 5000,
-          "price_note": "from £5,000 as a single piece of work; sessions and activities are never sold separately. Cancel after session 1 for a full refund, no obligation, no questions asked; keep all material shared and created. Continuing past session 1 commits you to all four sessions, with no refund.",
+          "price_note": "from £5,000 as a single piece of work; sessions and activities are never sold separately. Cancel after session 1 for a full refund, no obligation, no questions asked; keep all material shared and created. Continuing past session 1 commits you to all four sessions, with no refund. Published as from £5,000 +VAT: no ceiling, asterisk, or separate remote and in-person price (2026-12-23).",
           "reconcile": false
         },
         {
