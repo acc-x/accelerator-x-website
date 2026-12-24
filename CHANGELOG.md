@@ -15,6 +15,7 @@ ever-growing agent-context tax. Nothing is deleted, only relocated.
 
 ### Changed
 
+- The Phase 0 guarantee states its time limit: cancel before Team Activation, the second session, begins, and no later than 10 working days after the DOTS session. Offer canon v0.16, the FAQ, How we work, the Company Enablement page and `llms.txt` say so, matching proposals and statements of work. Headline and hero lines are unchanged (#246).
 - Phase 0 now includes the client's AI tool set-up: their chosen tool or tools (ChatGPT, Claude, Microsoft Copilot or a mix), on the right tier and configured. Offer canon v0.15, `offerings.json`, the Company Enablement page and `llms.txt` say so. The canon also records that the published price stays "from £5,000 + VAT" with no ceiling, asterisk or separate remote and in-person price (#244).
 
 ### Removed
