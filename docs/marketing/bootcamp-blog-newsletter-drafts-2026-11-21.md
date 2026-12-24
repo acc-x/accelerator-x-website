@@ -4,17 +4,17 @@ Drafted 21 November 2026 for founder review. Not wired into Brevo or anything el
 
 ---
 
-## 1. Give AI a desk, not a question (Andy)
+## 1. Stop starting every AI chat from zero (Andy)
 
 Ask leaders what frustrates them about AI and two answers keep coming up: the output needs reworking, and the tool does not understand the business.
 
-Both have the same cause. Most of us use AI as a question box, so every chat starts from zero and we pay for the missing context every time.
+Both have the same cause. Most of us open a fresh chat and explain ourselves from scratch, so we pay for the missing context every time.
 
-The fix is to give it a desk. Tell it once who you are and how you work; every mainstream assistant has a settings box for this. Give each recurring job its own folder with inputs, outputs and reference inside, plus a short rules file saying what the folder is for and what it must never do. Then the prompt only has to carry what is new today.
+The fix is to set it up once. Tell it once who you are and how you work; every mainstream assistant has a settings box for this. Give each recurring job its own folder with inputs, outputs and reference inside, plus a short rules file saying what the folder is for and what it must never do. Then the prompt only has to carry what is new today.
 
 This week: spend thirty minutes writing your standing instructions, make one folder for one monthly job, and run a real task in it. Count how much you no longer had to explain.
 
-Full article, with a prompt you can copy: [Give AI a desk, not a question](/insights/articles/give-ai-a-desk-not-a-question.html)
+Full article, with a prompt you can copy: [Stop starting every AI chat from zero](/insights/articles/stop-starting-every-ai-chat-from-zero.html)
 
 ---
 
@@ -32,7 +32,7 @@ Full article, with an example method: [Anything you have explained to AI twice i
 
 ---
 
-## 3. Check the file, not the reply (Toby)
+## 3. AI says it's done. How do you know? (Toby)
 
 In the second week of our current cohort, a leader's AI assistant told them it had saved a document. It hadn't, and when asked again, it said so.
 
@@ -42,4 +42,4 @@ Three checks, a minute or two each: ask the assistant to read back what it saved
 
 This week: run the three checks on the AI output you rely on most, and add one line to your instructions telling it never to claim something is saved or sent unless it has confirmed it.
 
-Full article: [Check the file, not the reply](/insights/articles/check-the-file-not-the-reply.html)
+Full article: [AI says it's done. How do you know?](/insights/articles/ai-says-its-done-how-do-you-know.html)

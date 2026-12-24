@@ -1,6 +1,6 @@
 ---
 title: "Anything you have explained to AI twice is a job worth saving"
-published: "2027-01-07"
+published: "2026-12-03"
 author: "Andy Carroll"
 format: "article"
 tags: ["Capability", "Frameworks", "Workflows"]
@@ -16,11 +16,11 @@ next_article_title: "Before You Build Anything, Get the Plan Torn Apart"
 
 In a recent session of our current bootcamp cohort, everyone in the room ran the same request on the same set of made-up meeting notes: turn these into a clear write-up. Same notes, same words, same tool. What came back varied a lot. Some people got tidy bullet points, some got tables, and the actions and owners came out differently from screen to screen.
 
-Nobody had done anything wrong. The request left most of the decisions to the assistant, so it made them afresh for each person. It was a more convincing demonstration than any slide we could have shown, because the same thing happens to every leader using AI on their own. It is just spread across weeks instead of across a room.
+Nobody had done anything wrong. The request left most of the decisions to the assistant, so it made them afresh for each person. The same thing happens to every leader using AI on their own, spread across weeks instead of across a room.
 
 On Monday you type a careful paragraph about the weekly update. The following Monday you are busier and type two lines. The week after, you paste last week's version and say "same again". Three requests, three slightly different results, three different sets of fixes.
 
-The expensive part of using AI is not the typing. It is deciding the same things again: what goes in, what order, how long, what to leave out, what to check. Every time you leave those decisions to the moment, you pay for them again, and you get a slightly different answer.
+The expensive part of using AI is deciding the same things again: what goes in, what order, how long, what to leave out, what to check. Every time you leave those decisions to the moment, you pay for them again and get a slightly different answer.
 
 ## What should you do instead?
 
@@ -28,7 +28,7 @@ Notice the second time you explain a job, and save the method rather than typing
 
 A saved method is a short, written-down way of doing one recurring job, which the assistant follows every time you ask for that job. Claude calls these skills. In ChatGPT the nearest equivalent is a custom GPT. Whatever your tool calls it, the idea is the same: the decisions you keep making in your head get made once, on paper, and stay made.
 
-It does not need any technical skill. If you can brief a capable new member of staff, you can write one.
+It does not need any technical skill. If you can brief a capable new member of staff, you can write one. And if you have already set up your standing instructions and a folder, as in [stop starting every AI chat from zero](/insights/articles/stop-starting-every-ai-chat-from-zero.html), this is the next layer: the method for one task.
 
 ## What does one look like?
 
@@ -43,7 +43,7 @@ Here is an illustrative example for a weekly team update. The business is made u
 
 Two parts of that do most of the work. The past example shows your standard far better than any description of "short and clear" can. And the final check is what stops a fluent, confident draft from going out with a figure or a name quietly wrong.
 
-We hold ourselves to the same rule at a larger scale. When we run our own business on a fleet of AI agents, every packaged task we ship to it carries its own test set, which we wrote about in [how do you know a cheaper AI model is still good enough](/insights/articles/how-do-you-know-a-cheaper-ai-model-is-still-good-enough.html). Yours is the personal-sized version: one real example of good, and a check against the source before anything leaves.
+We apply the same rule at a larger scale: when we run our own business on a fleet of AI agents, every packaged task carries its own test set, as we wrote about in [how do you know a cheaper AI model is still good enough](/insights/articles/how-do-you-know-a-cheaper-ai-model-is-still-good-enough.html). Yours is the personal-sized version: one real example of good, and a check against the source before anything leaves.
 
 ## What happens when it gets something wrong?
 
@@ -83,11 +83,11 @@ Patching the output fixes this week. Patching the method fixes every week after 
 
 It is the same principle we wrote about in [before you build anything, get the plan torn apart](/insights/articles/before-you-build-anything-get-the-plan-torn-apart.html): fix the system that produced the result, not just the result.
 
-A saved method also gets a little better every time you correct it, and because it is written down it can be handed to a colleague. That is how the same people end up getting through considerably more, rather than the same work being done with fewer of them: a job done the same way across the team, instead of five different ways.
+Because the method is written down, it also gets a little better each time you correct it, and you can hand it to a colleague. The job then gets done one way across the team instead of five.
 
 ## How do you choose the first one?
 
-Pick something boring that comes round every week and has an obvious finished product. Ambition can wait. You want a method you will run often enough to improve quickly, and you want it to draft only: the assistant prepares, you check and send.
+Pick something boring that comes round every week and has an obvious finished product. You want a method you will run often enough to improve quickly, and it should draft only: the assistant prepares, you check and send.
 
 ## What can you do this week?
 
