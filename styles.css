@@ -177,14 +177,6 @@
   line-height: 1;
 }
 
-/* Pause / play control for the auto-advancing hero (WCAG 2.2.2). Injected by
-   assets/js/main.js only when the rotation runs; 44px touch target. Sits in the
-   image's top-right corner (slides start at 4.25rem): clear of the pills above it and
-   the note card below it at every width. */
-
-/* The button has no text, so the glyph is its only visible label. Forced-colors mode
-   strips background images, so the bars are drawn as borders there instead. */
-
 .hero-risk-note {
   max-width: 20rem;
   margin: var(--space-4) auto 0;

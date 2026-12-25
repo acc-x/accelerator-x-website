@@ -1,7 +1,7 @@
 /* ============================================================
    Systems story: the scroll-driven picture on /what-we-build/
    ============================================================
-   draw(t) is a pure function of t, where t is the story step (0 to 4) and any
+   draw(t) is a pure function of t, where t is the story step (0 to 3) and any
    value between two steps is a frame of the transition. The browser moves t
    towards the step the visitor has scrolled to; the build uses the same function
    to write a still picture into each step (scripts/build-inner-pages.js), so the
@@ -70,9 +70,10 @@
   const boxY = (c) => 300 + Math.floor(c / 4) * 414;
   const spot = (c, k) => [boxX(c) + 10 + (k % 2) * 104, boxY(c) + 336 - CH - Math.floor(k / 2) * 112];
 
-  // Steps: whole business, one card, one function, whole business, another business.
+  // Steps: one system, one function, a whole business, another business. It opens on a
+  // single card: forty at once says nothing to someone who has just arrived.
   const FULL = { fx: 540, fy: 751, s: 1.06 };
-  const CAMS = [FULL, { fx: 143, fy: 586, s: 4.3 }, { fx: 195, fy: 505, s: 2.4 }, FULL, FULL];
+  const CAMS = [{ fx: 143, fy: 586, s: 4.3 }, { fx: 195, fy: 505, s: 2.4 }, FULL, FULL];
   const LAST = CAMS.length - 1;
 
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -136,11 +137,11 @@
     let front = '';
     let labels = '';
 
-    const shared = at([1, 0, 0, 1, 1], t);
+    const shared = at([0, 0, 1, 1], t);
     if (shared > 0.01) back += fade(rect(87, 1134, 906, 68, 16, 'var(--ax-navy)'), shared);
 
     FN.forEach(([name, , first, second], c) => {
-      const boxed = at([1, 0, c === 0 ? 1 : 0, 1, 1], t, c * 0.04);
+      const boxed = at([0, c === 0 ? 1 : 0, 1, 1], t, c * 0.04);
       if (boxed > 0.01) {
         back += fade(rect(boxX(c), boxY(c), 216, 400, 18, 'var(--ax-white)', ' stroke="var(--ax-border)" stroke-width="2"'), boxed);
         const [lx, ly] = screen(cam, boxX(c) + 108, boxY(c) + 372);
@@ -148,7 +149,7 @@
       }
 
       // Room for the next one, in the first business and then in the second.
-      [[first, at([1, 0, 0, 1, 0], t, 0.25)], [second, at([0, 0, 0, 0, 1], t, 0.45)]].forEach(([k, o]) => {
+      [[first, at([0, 0, 1, 0], t, 0.25)], [second, at([0, 0, 0, 1], t, 0.45)]].forEach(([k, o]) => {
         if (k < 6 && o > 0.01) back += fade(emptySlot(...spot(c, k)), o);
       });
 
@@ -156,13 +157,13 @@
         const inFirst = k < first ? 1 : 0;
         const hero = c === 0 && k === 0;
         const inFunction = c === 0 && k < SALES_NAMES.length ? 1 : 0;
-        const o = at([inFirst, hero ? 1 : 0, inFunction, inFirst, k < second ? 1 : 0], t, hero ? 0 : Math.min(0.45, c * 0.03 + k * 0.05));
+        const o = at([hero ? 1 : 0, inFunction, inFirst, k < second ? 1 : 0], t, hero ? 0 : Math.min(0.45, c * 0.03 + k * 0.05));
         if (o <= 0.01) continue;
         const [x, y] = spot(c, k);
         const dy = -30 * (1 - o);
         front += fade(card(c, k, x, y + dy), o);
         if (c === 0 && k < SALES_NAMES.length) {
-          const named = at([0, hero ? 1 : 0, 1, 0, 0], t, 0.3);
+          const named = at([hero ? 1 : 0, 1, 0, 0], t, 0.3);
           if (named > 0.01) {
             const lines = SALES_NAMES[k];
             const size = lines.length > 1 ? 9 : 11;
@@ -176,7 +177,7 @@
     });
 
     // The two places in sales still to be chosen.
-    const next = at([0, 0, 1, 0, 0], t, 0.35);
+    const next = at([0, 1, 0, 0], t, 0.35);
     if (next > 0.01) {
       [4, 5].forEach((k) => {
         const [x, y] = spot(0, k);
@@ -191,11 +192,14 @@
 
     if (shared > 0.01) {
       const [sx, sy] = screen(cam, 540, 1168);
-      labels += fade(text(sx, sy + 10, 29, 'var(--ax-white)', 'Your information, shared by every system'), shared);
+      const other = at([0, 0, 0, 1], t);
+      [['Your information, shared by every system', 1 - other], ['A different business, a different set', other]].forEach(([words, o]) => {
+        if (o > 0.01) labels += fade(text(sx, sy + 10, 29, 'var(--ax-white)', words), shared * o);
+      });
     }
 
     PART_LABELS.forEach(([lines, anchor, x, y], i) => {
-      const o = at([0, 1, 0, 0, 0], t, 0.1 + i * 0.13);
+      const o = at([1, 0, 0, 0], t, 0.1 + i * 0.13);
       if (o <= 0.01) return;
       labels += fade(lines.map((line, j) => text(x, y + j * 40, 36, 'var(--ax-navy)', line, anchor)).join(''), o);
     });
@@ -204,8 +208,11 @@
   };
 
   // A complete picture of one step, for the page as it is built.
-  const still = (step, label, viewBox = '0 0 1000 1000') =>
-    `<svg class="ax-story__svg" viewBox="${viewBox}" role="img" aria-label="${label}">${draw(step)}</svg>`;
+  const still = (step, label, viewBox = '0 0 1000 1000', plain = false) => {
+    // plain drops the small words from thumbnails too small to read them
+    const picture = plain ? draw(step).replace(/<text[^>]*>[^<]*<\/text>/g, '') : draw(step);
+    return `<svg class="ax-story__svg" viewBox="${viewBox}" role="img" aria-label="${label}">${picture}</svg>`;
+  };
 
   if (typeof module === 'object' && module.exports) {
     module.exports = { draw, still, steps: CAMS.length };
@@ -273,6 +280,18 @@
     queued = true;
     requestAnimationFrame(measure);
   };
+
+  // On phones the pinned picture covers the top of the screen: keep a focused link below it.
+  const stage = canvas.closest('.ax-story__stage') || canvas;
+  root.addEventListener('focusin', (event) => {
+    if (window.innerWidth >= 900 || window.innerHeight <= 500 || !event.target.closest('[data-story-step]')) return;
+    requestAnimationFrame(() => {
+      // measured from where the picture sits when pinned, not where it happens to be now
+      const pinned = (parseFloat(getComputedStyle(stage).top) || 0) + stage.offsetHeight;
+      const hidden = pinned + 16 - event.target.getBoundingClientRect().top;
+      if (hidden > 0) window.scrollBy({ top: -hidden, behavior: 'instant' });
+    });
+  });
 
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule);

@@ -212,10 +212,10 @@ function validateComponentTokens(html, context) {
 // same function the page animates (assets/js/systems-story.js), so the picture is there
 // before any script runs and when scripts are blocked.
 function resolveStillTokens(html) {
-  return html.replace(/\{\{still:(\d+)\|([^}|]+)(?:\|([\d ]+))?\}\}/g, (match, step, label, crop) => {
+  return html.replace(/\{\{still:(\d+)\|([^}|]+)(?:\|([\d ]+))?(\|plain)?\}\}/g, (match, step, label, crop, plain) => {
     const { still, steps } = require('../assets/js/systems-story.js');
     if (Number(step) >= steps) throw new Error(`Unknown story step: ${match}`);
-    return still(Number(step), label.replace(/"/g, '&quot;'), crop);
+    return still(Number(step), label.replace(/"/g, '&quot;'), crop, Boolean(plain));
   });
 }
 

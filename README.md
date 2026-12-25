@@ -115,14 +115,6 @@ npm run dev
 # → http://localhost:5000
 ```
 
-### Process new hero images
-
-```bash
-npm run process:hero-images
-# Then:
-npm run build
-```
-
 ---
 
 ## Content publishing
@@ -248,7 +240,6 @@ Update `CLAUDE.md` (or the relevant `.claude/rules/` file) when workflow or poli
 | `docs/agent-skills-shared-ops.md` | Shared skills sync model across repos |
 | `docs/PRDs/notification-workflows-prd.md` | Netlify + Slack notification architecture |
 | `docs/PRDs/posthog-behavior-insights-prd.md` | Behaviour analytics rollout plan |
-| `docs/PRDs/PRD-hero-media-library.md` | Hero media library system |
 
 <!-- Session 20260322-211525 logged -->
 

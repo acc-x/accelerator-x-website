@@ -18,12 +18,20 @@ const assertIncludes = (content, expected, message) => {
   assert.ok(content.includes(expected), `${message}\nMissing: ${expected}`);
 };
 
+// Every build-time picture must hold shapes, not just the empty <svg> wrapper.
+function assertDrawn(html, expected, page) {
+  const pictures = html.match(/<svg class="ax-story__svg"[^>]*role="img"[\s\S]*?<\/svg>/g) || [];
+  assert.equal(pictures.length, expected, `${page}: expected ${expected} system pictures.`);
+  for (const picture of pictures) assertIncludes(picture, '<rect', `${page}: a system picture is empty.`);
+}
+
 test('homepage renders founder headshots, system pictures and footer', () => {
   const homepage = read('index.html');
   assertIncludes(homepage, '/assets/images/toby-green-shirt-400.png', 'Homepage founder headshot regression check failed for Toby.');
   assertIncludes(homepage, '/assets/images/andy-black-t-400.jpg', 'Homepage founder headshot regression check failed for Andy.');
   assertIncludes(homepage, 'class="ax-picker"', 'Homepage system picker did not render.');
-  assertIncludes(homepage, 'class="ax-story__svg"', 'Homepage system pictures were not drawn at build time.');
+  assertDrawn(homepage, 3, 'Homepage');
+  assertDrawn(read('what-we-build/index.html'), 4, 'What we build');
   assertIncludes(homepage, 'ax-footer', 'Homepage footer missing.');
 });
 
