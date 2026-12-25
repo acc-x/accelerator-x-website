@@ -35,10 +35,6 @@ function buildCardHtml(t, indent, index) {
 
   return (
     `${indent}<div class="ax-testimonial-card reveal${delay}">\n` +
-    `${indent}  <div class="ax-testimonial-card__stars" aria-hidden="true">\n` +
-    `${indent}    <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>\n` +
-    `${indent}  </div>\n` +
-    `${indent}  <span class="sr-only">5 out of 5 stars</span>\n` +
     `${indent}  <p class="ax-testimonial-card__quote">\n` +
     `${indent}    "${quote}"\n` +
     `${indent}  </p>\n` +

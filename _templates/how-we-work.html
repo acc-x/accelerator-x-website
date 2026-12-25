@@ -87,14 +87,15 @@
           </nav>
 
           <span class="ax-kicker">How we work</span>
-          <h1 class="ax-page-hero__heading">A clear path from overwhelmed to operational.</h1>
+          <h1 class="ax-page-hero__heading">Plan one job. Build it. Then the next.</h1>
           <p class="ax-page-hero__sub">
-            Most consultancies optimise for billable days. We optimise for the day you no longer need us.
-            Here's exactly how we do it.
+            We work alongside your team until the system is in daily use and they can run it without us.
           </p>
 
         </div>
       </section>
+
+      {{component:BuildSteps}}
 
       <!-- === HOW WE SHOW UP (ethos — fuses former principles + moves) === -->
       <section class="ax-approach" aria-labelledby="approach-heading">
@@ -121,11 +122,10 @@
 
             <div class="ax-approach__card">
               <div class="ax-approach__card-num" aria-hidden="true">02</div>
-              <h3 class="ax-approach__card-title">We ship, we don't strategise.</h3>
+              <h3 class="ax-approach__card-title">We build the thing, not a slide about it.</h3>
               <p class="ax-approach__card-body">
-                Tools, skills, systems: we put the right AI tools in place, build the skills to use them, and wire the
-                systems that make it stick, and stay until it runs in production, not until it impresses in a deck.
-                The seams are where the value lives.
+                We put the right AI tools in place, help your people use them well, and build the systems around
+                the work they already do. We stay until it is in daily use.
               </p>
             </div>
 
@@ -133,57 +133,9 @@
               <div class="ax-approach__card-num" aria-hidden="true">03</div>
               <h3 class="ax-approach__card-title">We build your capability, then leave.</h3>
               <p class="ax-approach__card-body">
-                We train your people and install systems that work without us, with the handover designed in from
-                day one. No lock-in, no dependency: the best outcome is you outgrow us.
+                We train your people and build systems they can run without us, with the handover designed in from
+                day one. The best outcome is that you outgrow us.
               </p>
-            </div>
-
-            <div class="ax-approach__card">
-              <div class="ax-approach__card-num" aria-hidden="true">04</div>
-              <h3 class="ax-approach__card-title">Session one earns its keep.</h3>
-              <p class="ax-approach__card-body">
-                If you're not satisfied after the first session, a 3-hour strategy session with your leadership team, you can cancel and pay nothing. You will get a full refund and keep all material we shared and created. No questions asked.
-              </p>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      <!-- === WHAT AN ENGAGEMENT LOOKS LIKE === -->
-      <section class="ax-engagement" aria-labelledby="engagement-heading">
-        <div class="ax-engagement__inner">
-
-          <div class="ax-engagement__header">
-            <span class="ax-kicker">From first call to final handover</span>
-            <h2 class="ax-engagement__heading" id="engagement-heading">What an engagement looks like.</h2>
-          </div>
-
-          <div class="ax-engagement__phases">
-
-            <div class="ax-engagement__phase ax-engagement__phase--highlight">
-              <span class="ax-engagement__phase-label">Phase 0</span>
-              <p class="ax-engagement__phase-title">As little as 2 weeks · from {{offering:company-enablement.phases.0.price_from_gbp}}</p>
-              <p class="ax-engagement__phase-body">Four sessions sold as one piece of work, paced by your team's availability. Cancel after your first 3-hour DOTS strategy session if you're not satisfied: pay nothing for Phase 0 and keep all material we shared and created. <a href="/what-we-do/company-enablement/#phase0-heading">See how the Phase 0 guarantee works.</a></p>
-            </div>
-
-            <div class="ax-engagement__phase">
-              <span class="ax-engagement__phase-label">Phase 1</span>
-              <p class="ax-engagement__phase-title">8-week cycle · from {{offering:company-enablement.phases.1.price_from_gbp}}</p>
-              <p class="ax-engagement__phase-body">Ship your first AI capability with your team. Train internal operators. Measure it against the ROI targets you set.</p>
-            </div>
-
-            <div class="ax-engagement__phase">
-              <span class="ax-engagement__phase-label">Phase 2…n</span>
-              <p class="ax-engagement__phase-title">Sequential cycles</p>
-              <p class="ax-engagement__phase-body">Each builds on the last. Run as many as the roadmap calls for. No lock-in: stop when you're ready.</p>
-            </div>
-
-            <div class="ax-engagement__phase">
-              <span class="ax-engagement__phase-label">Advisory</span>
-              <p class="ax-engagement__phase-title">Ongoing · when you're ready</p>
-              <p class="ax-engagement__phase-body">Senior judgement in the room, monthly. For businesses running AI independently and wanting to stay ahead.</p>
             </div>
 
           </div>
@@ -204,6 +156,9 @@
           </footer>
         </div>
       </blockquote>
+
+      <!-- === FIT === -->
+      {{component:FitCheck}}
 
       <!-- === CTA BAND === -->
       {{component:CTABand}}

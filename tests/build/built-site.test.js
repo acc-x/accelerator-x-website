@@ -18,12 +18,12 @@ const assertIncludes = (content, expected, message) => {
   assert.ok(content.includes(expected), `${message}\nMissing: ${expected}`);
 };
 
-test('homepage renders founder headshots, hero media library and footer', () => {
+test('homepage renders founder headshots, system pictures and footer', () => {
   const homepage = read('index.html');
   assertIncludes(homepage, '/assets/images/toby-green-shirt-400.png', 'Homepage founder headshot regression check failed for Toby.');
   assertIncludes(homepage, '/assets/images/andy-black-t-400.jpg', 'Homepage founder headshot regression check failed for Andy.');
-  assertIncludes(homepage, 'data-hero-library', 'Homepage hero media library did not render.');
-  assertIncludes(homepage, 'hero-media-slide', 'Homepage hero media slides missing.');
+  assertIncludes(homepage, 'class="ax-picker"', 'Homepage system picker did not render.');
+  assertIncludes(homepage, 'class="ax-story__svg"', 'Homepage system pictures were not drawn at build time.');
   assertIncludes(homepage, 'ax-footer', 'Homepage footer missing.');
 });
 
@@ -45,4 +45,12 @@ test('legal pages carry the legal identity', () => {
   const terms = text(read('terms.html'));
   assertIncludes(privacy, 'Accelerator X Ltd is a company registered in England and Wales under company number 16974247.', 'Privacy legal identity missing.');
   assertIncludes(terms, 'The website is operated by Accelerator X Ltd, a company registered in England and Wales under company number 16974247.', 'Terms legal identity missing.');
+});
+
+test('the path to contact survives on every journey page', () => {
+  for (const page of ['index.html', 'what-we-build/index.html', 'contact/index.html']) {
+    const html = read(page);
+    assertIncludes(html, 'class="btn btn--accent btn--sm ax-nav__cta"', `${page}: nav call to action missing.`);
+    assertIncludes(html, 'data-lead-form', `${page}: contact form missing.`);
+  }
 });

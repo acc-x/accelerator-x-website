@@ -85,16 +85,11 @@
     </a>
 
     <nav class="ax-nav__links" aria-label="Main navigation">
-      <a href="/what-we-do/" class="ax-nav__link">What we do</a>
+      <a href="/what-we-build/" class="ax-nav__link">What we build</a>
       <a href="/how-we-work/" class="ax-nav__link">How we work</a>
+      <a href="/what-we-do/" class="ax-nav__link">Services</a>
       <a href="/about/" class="ax-nav__link">About</a>
       <a href="/insights/" class="ax-nav__link">Insights</a>
-      <a href="https://quiz.accelerator-x.ai" class="ax-nav__link" target="_blank" rel="noopener noreferrer">
-        AI assessment
-        <svg class="ax-nav__ext-icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-          <path d="M3.5 2h6.5v6.5M9.5 2.5L2 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
     </nav>
 
     <div class="ax-nav__actions">
@@ -118,11 +113,11 @@
 
   <div id="ax-mobile-nav" class="ax-nav__drawer hidden" aria-label="Mobile navigation">
     <nav class="ax-nav__drawer-links">
-      <a href="/what-we-do/" class="ax-nav__drawer-link">What we do</a>
+      <a href="/what-we-build/" class="ax-nav__drawer-link">What we build</a>
       <a href="/how-we-work/" class="ax-nav__drawer-link">How we work</a>
+      <a href="/what-we-do/" class="ax-nav__drawer-link">Services</a>
       <a href="/about/" class="ax-nav__drawer-link">About</a>
       <a href="/insights/" class="ax-nav__drawer-link">Insights</a>
-      <a href="https://quiz.accelerator-x.ai" class="ax-nav__drawer-link" target="_blank" rel="noopener noreferrer">AI Readiness Assessment ↗</a>
     </nav>
     <div class="ax-nav__drawer-cta">
       <a href="/contact/" class="btn btn--accent" style="width:100%;justify-content:center">Talk to us</a>
@@ -149,13 +144,25 @@
           </nav>
 
           <span class="ax-kicker">Contact</span>
-          <h1 class="ax-page-hero__heading">Talk to us.</h1>
+          <h1 class="ax-page-hero__heading">Tell us the job that hurts.</h1>
           <p class="ax-page-hero__sub">
-            Ask a question, tell us what you're stuck on, or say what you're thinking of doing with AI.
-            We read every message ourselves and reply within 1 business day.
+            A sentence is enough. Questions about coaching, talks or anything else are welcome too.
           </p>
 
         </div>
+      </section>
+
+      <!-- === WHAT HAPPENS NEXT === -->
+      <section class="ax-next" aria-label="What happens next">
+        <ol class="ax-next__list">
+          <li><strong>You send a note</strong><span>It goes to the founders, Toby and Andy.</span></li>
+          <li><strong>We reply</strong><span>Within 1 business day, to the email address you give.</span></li>
+          <li><strong>We talk it through</strong><span>The job, how you do it today, and whether we can help.</span></li>
+        </ol>
+        <ul class="ax-next__faces" aria-label="Who reads it">
+          <li><img src="/assets/images/toby-green-shirt-400.png" alt="" width="56" height="56" />Toby Henry</li>
+          <li><img src="/assets/images/andy-black-t-400.jpg" alt="" width="56" height="56" />Andy Carroll</li>
+        </ul>
       </section>
 
       <!-- === CONTACT FORM === -->
@@ -199,7 +206,7 @@
       </div>
       <div class="field">
         <label class="field-label" for="apply-problem">What would you like to talk about? <span class="field-optional">(optional)</span></label>
-        <textarea id="apply-problem" name="problem" class="textarea" rows="4" maxlength="2000" placeholder="A question, something you're stuck on, or what you're thinking of doing with AI"></textarea>
+        <textarea id="apply-problem" name="problem" class="textarea" rows="4" maxlength="2000" placeholder="The job that hurts, a question, or what you're thinking of doing with AI"></textarea>
       </div>
       <!-- Cohort applicants are people joining a programme, not company leads, so they apply
            on the cohort page (Coaching Enrollments) rather than here (Accounts): #172/#177.
@@ -279,25 +286,6 @@
         </div>
       </section>
 
-      <!-- === QUIZ PROMPT === -->
-      <section class="ax-quiz-prompt" aria-labelledby="quiz-prompt-heading">
-        <div class="ax-quiz-prompt__inner">
-          <div class="ax-quiz-prompt__copy">
-            <span class="ax-kicker">Not sure where to start?</span>
-            <h2 class="ax-quiz-prompt__heading" id="quiz-prompt-heading">Take the AI Readiness Assessment.</h2>
-            <p class="ax-quiz-prompt__sub">Free · about 10 minutes · your personalised report on screen and emailed to you as a PDF.</p>
-          </div>
-          <a
-            href="https://quiz.accelerator-x.ai"
-            class="btn btn--outline btn--lg"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            Take the assessment ↗
-          </a>
-        </div>
-      </section>
-
     </main>
 
     <footer class="ax-footer" role="contentinfo">
@@ -369,7 +357,8 @@
       <div class="ax-footer__nav-group">
         <p class="ax-footer__nav-heading">Explore</p>
         <ul class="ax-footer__nav-list">
-          <li><a href="/what-we-do/" class="ax-footer__link">What we do</a></li>
+          <li><a href="/what-we-build/" class="ax-footer__link">What we build</a></li>
+          <li><a href="/what-we-do/" class="ax-footer__link">Services</a></li>
           <li><a href="/how-we-work/" class="ax-footer__link">How we work</a></li>
           <li><a href="/insights/" class="ax-footer__link">Insights</a></li>
           <li><a href="/faq/" class="ax-footer__link">FAQ</a></li>
@@ -406,6 +395,7 @@
 
     <script defer src="/assets/js/nav.js"></script>
     <script defer src="/assets/js/forms.js"></script>
+    <script defer src="/assets/js/prefill.js"></script>
     <script defer src="/assets/js/main.js"></script>
   </body>
 </html>

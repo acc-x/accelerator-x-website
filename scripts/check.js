@@ -64,6 +64,7 @@ const BUILT_HTML_DIRS = [
   'insights',
   'programmes',
   'talks-events',
+  'what-we-build',
   'what-we-do',
 ];
 

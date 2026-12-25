@@ -1,0 +1,88 @@
+<!-- SystemPicker — "which of these sounds like your week?" One system card per answer.
+     Radio buttons and CSS only, so it works with scripts off. Styles: Systems.css.
+     These are examples of jobs a system can be built around, never a product list.
+     Keys match assets/js/prefill.js (contact form ?about=). -->
+<fieldset class="ax-picker">
+  <legend class="ax-picker__question">Which of these sounds like your week?</legend>
+
+  <input class="ax-picker__radio" type="radio" name="job" id="job-briefs" checked>
+  <label class="ax-picker__chip" for="job-briefs">Sales calls go in cold</label>
+  <input class="ax-picker__radio" type="radio" name="job" id="job-proposals">
+  <label class="ax-picker__chip" for="job-proposals">Proposals take days</label>
+  <input class="ax-picker__radio" type="radio" name="job" id="job-outreach">
+  <label class="ax-picker__chip" for="job-outreach">Good leads go quiet</label>
+  <input class="ax-picker__radio" type="radio" name="job" id="job-decks">
+  <label class="ax-picker__chip" for="job-decks">Decks start from scratch</label>
+  <input class="ax-picker__radio" type="radio" name="job" id="job-weekly">
+  <label class="ax-picker__chip" for="job-weekly">Weekly numbers eat a day</label>
+  <input class="ax-picker__radio" type="radio" name="job" id="job-yours">
+  <label class="ax-picker__chip" for="job-yours">Something else</label>
+
+  <article class="ax-syscard ax-syscard--sales" data-job="job-briefs">
+    <h2 class="ax-syscard__name">Account briefs</h2>
+    <ul class="ax-syscard__parts">
+      <li class="ax-syscard__part ax-syscard__part--info"><strong>Your information</strong><span>Past notes, emails and public news</span></li>
+      <li class="ax-syscard__part ax-syscard__part--method"><strong>Your method</strong><span>How your best seller prepares, written down</span></li>
+      <li class="ax-syscard__part ax-syscard__part--judgement"><strong>Your judgement</strong><span>You choose what to raise and what to leave</span></li>
+      <li class="ax-syscard__part ax-syscard__part--lessons"><strong>Lessons make it stronger</strong><span>What you learn goes into the next brief</span></li>
+    </ul>
+    <a class="ax-syscard__cta" href="/contact/?about=account-briefs">Talk to us about this <span aria-hidden="true">→</span></a>
+  </article>
+
+  <article class="ax-syscard ax-syscard--sales" data-job="job-proposals">
+    <h2 class="ax-syscard__name">Proposals</h2>
+    <ul class="ax-syscard__parts">
+      <li class="ax-syscard__part ax-syscard__part--info"><strong>Your information</strong><span>Call notes, prices and past proposals</span></li>
+      <li class="ax-syscard__part ax-syscard__part--method"><strong>Your method</strong><span>How you scope work and structure an offer</span></li>
+      <li class="ax-syscard__part ax-syscard__part--judgement"><strong>Your judgement</strong><span>You set the price and what to promise</span></li>
+      <li class="ax-syscard__part ax-syscard__part--lessons"><strong>Lessons make it stronger</strong><span>What wins and loses shapes the next draft</span></li>
+    </ul>
+    <a class="ax-syscard__cta" href="/contact/?about=proposals">Talk to us about this <span aria-hidden="true">→</span></a>
+  </article>
+
+  <article class="ax-syscard ax-syscard--sales" data-job="job-outreach">
+    <h2 class="ax-syscard__name">Outreach</h2>
+    <ul class="ax-syscard__parts">
+      <li class="ax-syscard__part ax-syscard__part--info"><strong>Your information</strong><span>Who you know and what they care about</span></li>
+      <li class="ax-syscard__part ax-syscard__part--method"><strong>Your method</strong><span>Who to contact, when, and why</span></li>
+      <li class="ax-syscard__part ax-syscard__part--judgement"><strong>Your judgement</strong><span>You approve every message before it goes</span></li>
+      <li class="ax-syscard__part ax-syscard__part--lessons"><strong>Lessons make it stronger</strong><span>Replies and silences change who is next</span></li>
+    </ul>
+    <a class="ax-syscard__cta" href="/contact/?about=outreach">Talk to us about this <span aria-hidden="true">→</span></a>
+  </article>
+
+  <article class="ax-syscard ax-syscard--sales" data-job="job-decks">
+    <h2 class="ax-syscard__name">Sales decks</h2>
+    <ul class="ax-syscard__parts">
+      <li class="ax-syscard__part ax-syscard__part--info"><strong>Your information</strong><span>Your best slides, case notes and the client's situation</span></li>
+      <li class="ax-syscard__part ax-syscard__part--method"><strong>Your method</strong><span>The story your strongest pitch tells</span></li>
+      <li class="ax-syscard__part ax-syscard__part--judgement"><strong>Your judgement</strong><span>You decide the argument and the ask</span></li>
+      <li class="ax-syscard__part ax-syscard__part--lessons"><strong>Lessons make it stronger</strong><span>Slides that land are kept for next time</span></li>
+    </ul>
+    <a class="ax-syscard__cta" href="/contact/?about=sales-decks">Talk to us about this <span aria-hidden="true">→</span></a>
+  </article>
+
+  <article class="ax-syscard ax-syscard--operations" data-job="job-weekly">
+    <h2 class="ax-syscard__name">Weekly performance review</h2>
+    <ul class="ax-syscard__parts">
+      <li class="ax-syscard__part ax-syscard__part--info"><strong>Your information</strong><span>The numbers and notes your teams already keep</span></li>
+      <li class="ax-syscard__part ax-syscard__part--method"><strong>Your method</strong><span>What you look at each week, and in what order</span></li>
+      <li class="ax-syscard__part ax-syscard__part--judgement"><strong>Your judgement</strong><span>You decide what needs action</span></li>
+      <li class="ax-syscard__part ax-syscard__part--lessons"><strong>Lessons make it stronger</strong><span>Last week's decisions are followed up</span></li>
+    </ul>
+    <a class="ax-syscard__cta" href="/contact/?about=weekly-numbers">Talk to us about this <span aria-hidden="true">→</span></a>
+  </article>
+
+  <article class="ax-syscard ax-syscard--yours" data-job="job-yours">
+    <h2 class="ax-syscard__name">Your job</h2>
+    <ul class="ax-syscard__parts">
+      <li class="ax-syscard__part ax-syscard__part--info"><strong>Your information</strong><span>What your business already knows</span></li>
+      <li class="ax-syscard__part ax-syscard__part--method"><strong>Your method</strong><span>How your best people do it</span></li>
+      <li class="ax-syscard__part ax-syscard__part--judgement"><strong>Your judgement</strong><span>What only you should decide</span></li>
+      <li class="ax-syscard__part ax-syscard__part--lessons"><strong>Lessons make it stronger</strong><span>What you learn each time</span></li>
+    </ul>
+    <a class="ax-syscard__cta" href="/contact/?about=your-job">Tell us the job <span aria-hidden="true">→</span></a>
+  </article>
+
+  <p class="ax-picker__note">AI does the groundwork. You do the job.</p>
+</fieldset>

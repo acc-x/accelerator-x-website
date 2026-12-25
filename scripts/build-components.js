@@ -208,7 +208,19 @@ function validateComponentTokens(html, context) {
   }
 }
 
+// {{still:<step>|<alt text>}} (optionally |<viewBox>, to crop) draws one step of the systems story as inline SVG, from the
+// same function the page animates (assets/js/systems-story.js), so the picture is there
+// before any script runs and when scripts are blocked.
+function resolveStillTokens(html) {
+  return html.replace(/\{\{still:(\d+)\|([^}|]+)(?:\|([\d ]+))?\}\}/g, (match, step, label, crop) => {
+    const { still, steps } = require('../assets/js/systems-story.js');
+    if (Number(step) >= steps) throw new Error(`Unknown story step: ${match}`);
+    return still(Number(step), label.replace(/"/g, '&quot;'), crop);
+  });
+}
+
 module.exports = {
+  resolveStillTokens,
   getRegisteredComponents,
   renderComponent,
   resolveComponentTokens,

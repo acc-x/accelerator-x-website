@@ -87,13 +87,25 @@
           </nav>
 
           <span class="ax-kicker">Contact</span>
-          <h1 class="ax-page-hero__heading">Talk to us.</h1>
+          <h1 class="ax-page-hero__heading">Tell us the job that hurts.</h1>
           <p class="ax-page-hero__sub">
-            Ask a question, tell us what you're stuck on, or say what you're thinking of doing with AI.
-            We read every message ourselves and reply within 1 business day.
+            A sentence is enough. Questions about coaching, talks or anything else are welcome too.
           </p>
 
         </div>
+      </section>
+
+      <!-- === WHAT HAPPENS NEXT === -->
+      <section class="ax-next" aria-label="What happens next">
+        <ol class="ax-next__list">
+          <li><strong>You send a note</strong><span>It goes to the founders, Toby and Andy.</span></li>
+          <li><strong>We reply</strong><span>Within 1 business day, to the email address you give.</span></li>
+          <li><strong>We talk it through</strong><span>The job, how you do it today, and whether we can help.</span></li>
+        </ol>
+        <ul class="ax-next__faces" aria-label="Who reads it">
+          <li><img src="/assets/images/toby-green-shirt-400.png" alt="" width="56" height="56" />Toby Henry</li>
+          <li><img src="/assets/images/andy-black-t-400.jpg" alt="" width="56" height="56" />Andy Carroll</li>
+        </ul>
       </section>
 
       <!-- === CONTACT FORM === -->
@@ -137,31 +149,13 @@
         </div>
       </section>
 
-      <!-- === QUIZ PROMPT === -->
-      <section class="ax-quiz-prompt" aria-labelledby="quiz-prompt-heading">
-        <div class="ax-quiz-prompt__inner">
-          <div class="ax-quiz-prompt__copy">
-            <span class="ax-kicker">Not sure where to start?</span>
-            <h2 class="ax-quiz-prompt__heading" id="quiz-prompt-heading">Take the AI Readiness Assessment.</h2>
-            <p class="ax-quiz-prompt__sub">Free · about 10 minutes · your personalised report on screen and emailed to you as a PDF.</p>
-          </div>
-          <a
-            href="{{site:QUIZ_URL}}"
-            class="btn btn--outline btn--lg"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            Take the assessment ↗
-          </a>
-        </div>
-      </section>
-
     </main>
 
     {{component:Footer}}
 
     <script defer src="/assets/js/nav.js"></script>
     <script defer src="/assets/js/forms.js"></script>
+    <script defer src="/assets/js/prefill.js"></script>
     <script defer src="/assets/js/main.js"></script>
   </body>
 </html>

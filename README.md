@@ -28,7 +28,7 @@ rendering. Every page is pre-built HTML served directly from the repo root via N
 | Pages | Static HTML from component templates + compiled Tailwind (CLI → committed bundle) + `assets/css/` design tokens |
 | Content Hub | Markdown → static HTML via `scripts/build-hub.js` |
 | Testimonials | JSON → HTML via `scripts/build-testimonials.js` |
-| Hero media | Config-driven cycling via `scripts/build-hero-media.js` |
+| Systems pictures | `assets/js/systems-story.js` draws them, at build time and on scroll |
 | Newsletter capture | Direct JSON POST → `netlify/lib/newsletter-subscribe.js` → Brevo list #9 + Slack `#website-leads` |
 | Lead applications | Apply form POST → `netlify/lib/lead-capture.js` → Airtable CRM + Slack `#website-leads` |
 | Analytics | PostHog (`assets/js/analytics.js`) — cookieless, all pages |
