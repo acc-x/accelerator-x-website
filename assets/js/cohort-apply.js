@@ -33,7 +33,7 @@
   const track = (event, props = {}) => {
     try {
       if (window.posthog && typeof window.posthog.capture === 'function') {
-        window.posthog.capture(event, props);
+        window.posthog.capture(event, { page: window.location.pathname, ...props });
       }
     } catch (_) { /* analytics must never break a form */ }
   };
@@ -92,17 +92,6 @@
 
   // ── Submit ────────────────────────────────────────────────────────────────
 
-  const sourceFromPage = () => {
-    const params = new URLSearchParams(window.location.search);
-    return {
-      page: window.location.pathname,
-      utm_source: params.get('utm_source') || '',
-      utm_medium: params.get('utm_medium') || '',
-      utm_campaign: params.get('utm_campaign') || '',
-      referrer: document.referrer || ''
-    };
-  };
-
   const setBusy = (busy) => {
     if (!submitBtn) return;
     submitBtn.disabled = busy;
@@ -133,7 +122,8 @@
       confidence: Number(data.get('confidence')),
       consent_given: data.get('consent_given') === 'true',
       consent_timestamp: new Date().toISOString(),
-      source: sourceFromPage(),
+      // From forms.js, loaded first on this page; an application must not depend on it.
+      source: window.axSourceFromPage ? window.axSourceFromPage() : { page: window.location.pathname },
       _honeypot: data.get('_honeypot') || ''
     };
 
@@ -166,6 +156,8 @@
       })
       .catch((err) => {
         console.error('Cohort application error:', err);
+        // fetch() rejects with a TypeError when the request got no answer at all.
+        track('form_error', { form: 'cohort', reason: err instanceof TypeError ? 'network' : 'server' });
         if (errorEl) errorEl.hidden = false;
         setBusy(false);
       })

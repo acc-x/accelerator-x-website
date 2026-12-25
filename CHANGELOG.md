@@ -13,6 +13,14 @@ ever-growing agent-context tax. Nothing is deleted, only relocated.
 
 ## [Unreleased]
 
+### Measurement ([#250](https://github.com/acc-x/accelerator-x-website/issues/250))
+
+- Assessment links (footer, article block, quiz band) carry UTM tags and a `data-cta` name, and no longer send `noreferrer`, so both sites can tell where a visit came from.
+- Analytics starts about 2 seconds after load instead of after 15 seconds idle, so short visits are counted.
+- Analytics sends only from the live hostname, and not from a browser with `localStorage.ax_internal` set.
+- Contact enquiries record the traffic source. Campaign tags stay on internal links, so they survive the walk to the form.
+- Form events carry the page path, and a failed send records `form_error`.
+
 ### Visitor journey ([#248](https://github.com/acc-x/accelerator-x-website/issues/248))
 
 - Home is rebuilt around one question, "which of these sounds like your week?", with a system card for each answer (radio buttons and CSS, works with scripts off), a three-picture "one job, then the next, then the business" band, and a shorter run to the contact form.

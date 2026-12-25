@@ -19,16 +19,40 @@
 
   const isSubmitting = new WeakMap();
 
-  // Analytics — fire-and-forget. PostHog is init-deferred (see analytics.js) and its
-  // snippet queues capture() calls before init, so guarding on existence is enough.
+  // Analytics — fire-and-forget. PostHog is init-deferred and off outside the live site
+  // (see analytics.js), so capture() may not exist; guarding on existence is enough.
   // Never pass PII (name/email/company) in properties — only non-identifying context.
   const track = (event, props = {}) => {
     try {
       if (window.posthog && typeof window.posthog.capture === 'function') {
-        window.posthog.capture(event, props);
+        window.posthog.capture(event, { page: window.location.pathname, ...props });
       }
     } catch (_) { /* analytics must never break a form */ }
   };
+
+  // A fixed category, never the error text: that can echo what the visitor typed.
+  const failureReason = (err) => {
+    if (err.rateLimited) return 'rate_limited';
+    // fetch() rejects with a TypeError when the request got no answer at all.
+    return err instanceof TypeError ? 'network' : 'server';
+  };
+
+  // Where this visit came from, sent with an enquiry: what the address and referrer say,
+  // since nothing is stored (analytics.js keeps utm_ tags on our own links). Values are cut
+  // short so a long referrer cannot push the request over the size limit. cohort-apply.js
+  // uses it too.
+  const clip = (value) => (value || '').slice(0, 200);
+  const sourceFromPage = () => {
+    const params = new URLSearchParams(window.location.search);
+    return {
+      page: clip(window.location.pathname),
+      utm_source: clip(params.get('utm_source')),
+      utm_medium: clip(params.get('utm_medium')),
+      utm_campaign: clip(params.get('utm_campaign')),
+      referrer: clip(document.referrer)
+    };
+  };
+  window.axSourceFromPage = sourceFromPage;
 
   const setSubmitState = (btn, { disabled, label }) => {
     if (!btn) return;
@@ -130,6 +154,7 @@
         problem: formData.get('problem') || '',
         interest: formData.get('interest') || leadForm.dataset.interest || '',
         source: formData.get('source') || leadForm.dataset.source || '',
+        traffic: sourceFromPage(),
         _honeypot: formData.get('_honeypot') || '',
         consent_given: formData.get('consent_given') === 'true',
         consent_timestamp: new Date().toISOString()
@@ -154,6 +179,7 @@
         })
         .catch((err) => {
           console.error('Lead form error:', err);
+          track('form_error', { form: 'contact', location: leadSource, reason: failureReason(err) });
           // info@ is the consolidated public contact route (B5, 2026-07-13) — hello@ exists
           // but is unmonitored as a published channel. The {{site:INFO_EMAIL}} token can't
           // reach here: token resolution runs on templates only, not assets/js.
@@ -229,6 +255,7 @@
         })
         .catch((err) => {
           console.error('Newsletter form error:', err);
+          track('form_error', { form: 'newsletter', location: form.dataset.newsletterSource || 'newsletter_form', reason: failureReason(err) });
           setSubmitState(btn, { disabled: false, label: originalLabel });
           // Keep the template's own failure copy as the default; only a 429 swaps it.
           const errorText = error ? (error.querySelector('p') || error) : null;

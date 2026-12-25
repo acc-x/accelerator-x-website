@@ -873,3 +873,25 @@ test('no Contact write is attempted when the Account write failed', async () => 
     assert.equal(fetchStub.calls.filter((c) => c.url.includes(CONTACTS_TABLE)).length, 0);
   });
 });
+
+// #250: the enquiry says where the visitor came from.
+test('traffic source reaches Slack and Airtable Notes: known keys only, escaped and cut', async () => {
+  await withEnv(MINIMAL_ENV, async (mod) => {
+    const stub = makeFetchStub([
+      { match: 'hooks.slack.test', status: 200 },
+      { match: 'api.airtable.com', status: 200, text: '{"id":"recAcctSrc"}' },
+    ]);
+    global.fetch = stub;
+    await mod.handler(makeEvent({
+      ...MINIMAL_FIELDS,
+      traffic: { page: '/contact/', utm_source: '<!channel>', referrer: 'x'.repeat(500), other: 'ignored' },
+    }));
+    const slack = stub.calls.find((c) => c.url.includes('hooks.slack.test'));
+    const block = slack.body.blocks.find((b) => b.text?.text?.startsWith('*Came from:*'));
+    assert.ok(block.text.text.includes('page=/contact/ · utm_source=&lt;!channel&gt; · referrer='));
+    assert.ok(!block.text.text.includes('ignored'));
+    const account = stub.calls.find((c) => c.url.includes('api.airtable.com') && !c.url.includes(CONTACTS_TABLE));
+    assert.ok(account.body.fields.Notes.includes(`Came from: page=/contact/ · utm_source=<!channel> · referrer=${'x'.repeat(200)}`));
+    assert.ok(!account.body.fields.Notes.includes('x'.repeat(201)));
+  });
+});
