@@ -15,7 +15,7 @@ other organisations that use similar names.
 Two ways in:
 
 - **For your business:** [Company Enablement](https://accelerator-x.ai/what-we-do/company-enablement/).
-  How a company moves with us: everyone starts at Phase 0. From £5,000, sold as a
+  How a company moves with us: everyone starts with a roadmap. From £5,000, sold as a
   single piece of work; sessions and activities are never sold separately. It takes
   as little as 2 weeks, paced by your team's availability. It includes making
   sure you have chosen your primary AI tool or tools (ChatGPT, Claude, Microsoft
@@ -37,7 +37,7 @@ Plus [Talks & Events](https://accelerator-x.ai/talks-events/): AI keynotes,
 leadership offsites, and AI hackathons.
 
 All coaching, training and enablement work carries a "no value, no payment"
-guarantee; one-off talks and events are the exception. For Phase 0, if you're
+guarantee; one-off talks and events are the exception. For the roadmap, if you're
 not satisfied after the first session, a 3-hour strategy session with your
 leadership team, you can cancel and pay nothing. You will get a full refund
 and keep all material we shared and created. No questions asked. Current

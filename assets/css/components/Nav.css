@@ -95,11 +95,8 @@
   flex-shrink: 0;
 }
 
-.ax-nav__cta { display: none; }
-
-@media (min-width: 768px) {
-  .ax-nav__cta { display: inline-flex; }
-}
+/* "Talk to us" stays in the bar at every width: it is the one thing a visitor must find. */
+.ax-nav__cta { display: inline-flex; }
 
 /* Hamburger ----------------------------------------------------------------- */
 .ax-nav__hamburger {

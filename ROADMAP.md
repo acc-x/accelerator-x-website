@@ -43,8 +43,6 @@ transparent, anti-agency positioning.
 - [x] **P1: Cohort surfaces honesty fix, decided and shipped 2026-08-22 (#108)** — Andy's calls: `cohort.html` 301-redirected to the canonical page and deleted; `/programmes/leadership-cohort/` noindexed pending its remaining GO-LIVE-CHECKLIST §12 items; the canonical intake date switched to undated phrasing ("dates on application") ahead of the 2026-09-01 falsity deadline; the unapproved £16,000/Mark story removed everywhere it appeared (not just the deleted page). **Still open, deliberately untouched:** `/programmes/leadership-cohort/`'s off-canon £2,950 price and unmaintained "4 seats remaining" count — noindexing only contained the exposure, it didn't resolve §12.
 - [x] **P1: Navigation structure overhaul** — shipped ([#33](https://github.com/andy-carroll/accelerator-x-website/issues/33), 2026-06-13): reusable `Nav.html` component (single source of truth), About added to nav, mobile drawer verified at 375px across all pages. (`aria-current` carried to #49's per-page variable mechanism.)
 - [x] **Share panel** — SVG icons (LinkedIn + X) + "Share" heading — fixed in prior session
-- [ ] **Hero imagery** — swap interim stills for final production photos; update alt text in
-      `content/data/hero-media.config.json`. Run `npm run process:hero-images && npm run build`.
 - [x] **Brevo email infra** — `mail.accelerator-x.ai` subdomain authenticated (SPF/DKIM);
       sender `newsletter@mail.accelerator-x.ai` / Accelerator-X Team — 2026-03-21
 - [x] **Brevo welcome email** — automation live on list #9; trigger: contact added to list — 2026-03-21

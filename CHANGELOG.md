@@ -13,6 +13,19 @@ ever-growing agent-context tax. Nothing is deleted, only relocated.
 
 ## [Unreleased]
 
+### Visitor journey ([#248](https://github.com/acc-x/accelerator-x-website/issues/248))
+
+- Home is rebuilt around one question, "which of these sounds like your week?", with a system card for each answer (radio buttons and CSS, works with scripts off), a three-picture "one job, then the next, then the business" band, and a shorter run to the contact form.
+- New page `/what-we-build/`: a five-step scroll story drawn by `assets/js/systems-story.js`, the same pictures written into the page at build time, and example jobs that start the contact message. It is `noindex` until approved.
+- "Talk to us" stays in the header at every width, and the header now stays on screen (a fixed `body` height was ending its sticky range after one screen).
+- Contact leads with the job that hurts and says what happens next. Arriving from a system card starts the message from a fixed list of sentences.
+- Public pages say "the roadmap" and "build cycles" in place of phase numbers (offer canon v0.17, proposed).
+- Removed the stock photo carousel and its build pipeline, the star ratings no client had given, and the readiness assessment from the top navigation (still in the footer).
+
+### Fixed
+
+- The newsletter form on Insights now loads its script. Without it the address was put in the page URL and nothing was subscribed.
+
 ### Changed
 
 - The Phase 0 guarantee is stated in plain words on the FAQ, How we work, the Company Enablement page and `llms.txt`: cancel after the first session and pay nothing, full refund, keep the material, no questions asked. Contract terms are left to proposals and statements of work. Offer canon v0.16 records the rule (#246).
