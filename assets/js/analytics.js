@@ -77,10 +77,24 @@ const initPostHog = () => {
   });
 };
 
+// Local and preview builds, and our own browsers, must not be counted as visitors. To leave a
+// browser out, run localStorage.setItem("ax_internal", "1") on the live site; nothing here
+// ever writes it.
+const LIVE_HOSTS = ["accelerator-x.ai", "www.accelerator-x.ai"];
+const isOwnTraffic = () => {
+  if (!LIVE_HOSTS.includes(window.location.hostname)) return true;
+  try {
+    return window.localStorage.getItem("ax_internal") !== null;
+  } catch (_) {
+    return false; // Storage blocked: a real visitor's browser, so count it.
+  }
+};
+
 let hasInitializedPostHog = false;
 const initPostHogOnce = () => {
   if (hasInitializedPostHog) return;
   hasInitializedPostHog = true;
+  if (isOwnTraffic()) return;
   initPostHog();
 };
 
@@ -89,7 +103,33 @@ interactionEvents.forEach((eventName) => {
   window.addEventListener(eventName, initPostHogOnce, { once: true, passive: true });
 });
 
-window.setTimeout(initPostHogOnce, 15000);
+// Many visits are short and involve no interaction, so do not wait long for one. The pause
+// after load keeps the third-party script out of the way of the page's own loading.
+window.addEventListener("load", () => window.setTimeout(initPostHogOnce, 2000), { once: true });
+
+// ── Campaign tags ──────────────────────────────────────────────────────────
+// A visitor who lands with utm_ tags often sends the form from another page. Nothing is
+// stored in the browser, so the tags only survive if our own page links carry them.
+const carryCampaignTags = () => {
+  const tags = [...new URLSearchParams(window.location.search)].filter(([key]) => key.startsWith("utm_"));
+  if (!tags.length) return;
+  document.querySelectorAll("a[href]").forEach((link) => {
+    if (link.getAttribute("href").startsWith("#")) return;
+    const url = new URL(link.href, window.location.href);
+    if (url.origin !== window.location.origin || !/(\/|\.html)$/.test(url.pathname)) return;
+    // An anchor on this page must stay a scroll: a different query would reload it, and the
+    // bare hash keeps the tags already in the address.
+    if (url.hash && url.pathname === window.location.pathname) {
+      if (!url.search) link.setAttribute("href", url.hash);
+      return;
+    }
+    tags.forEach(([key, value]) => {
+      if (!url.searchParams.has(key)) url.searchParams.set(key, value);
+    });
+    link.setAttribute("href", url.pathname + url.search + url.hash);
+  });
+};
+carryCampaignTags();
 
 // ── cta_click ──────────────────────────────────────────────────────────────
 // Delegated listener for primary CTAs (the shared .btn class) and any element
