@@ -21,6 +21,7 @@ ever-growing agent-context tax. Nothing is deleted, only relocated.
 - Contact leads with the job that hurts and says what happens next. Arriving from a system card starts the message from a fixed list of sentences.
 - Public pages say "the roadmap" and "build cycles" in place of phase numbers (offer canon v0.17, proposed).
 - Removed the stock photo carousel and its build pipeline, the star ratings no client had given, and the readiness assessment from the top navigation (still in the footer).
+- Phone fixes: the thank-you stays in view after sending, the contact form comes before "what happens next", the menu scrolls on short screens, header buttons are easier to tap, tablet header links no longer wrap, long hero labels fit their pill, and the Insights subtitle is readable.
 
 ### Fixed
 

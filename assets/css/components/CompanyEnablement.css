@@ -42,6 +42,12 @@
 .ax-offering-hero__chip {
   display: inline-block;
   margin-bottom: var(--space-5);
+  /* long labels wrap on a phone: let the pill grow with them */
+  height: auto;
+  padding-top: var(--space-1);
+  padding-bottom: var(--space-1);
+  line-height: 1.4;
+  border-radius: var(--radius-lg);
 }
 
 .ax-offering-hero__heading {
