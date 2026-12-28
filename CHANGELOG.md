@@ -13,6 +13,8 @@ ever-growing agent-context tax. Nothing is deleted, only relocated.
 
 ## [Unreleased]
 
+- Six articles (020 to 025) on giving AI your context, saving repeated jobs, checking its work, choosing a first job, keeping one version of each fact and checking laptops before training. Dated 24 September to 17 December 2026.
+
 ### Measurement ([#250](https://github.com/acc-x/accelerator-x-website/issues/250))
 
 - `/what-we-build/` is open to search engines and listed in the sitemap and `llms.txt`; the plain stage names (offer canon v0.17) are approved.
