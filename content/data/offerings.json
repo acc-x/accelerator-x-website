@@ -32,11 +32,11 @@
       "flagship": true,
       "slug": "/what-we-do/company-enablement/",
       "audience": "A whole business / organisation that needs to move on AI.",
-      "one_liner": "How a company moves with us: everyone starts at Phase 0.",
+      "one_liner": "How a company moves with us: everyone starts with a roadmap.",
       "phases": [
         {
           "key": "phase-0",
-          "name": "Phase 0",
+          "name": "Roadmap",
           "tagline": "Four sessions to clarity.",
           "format": "3 workshops (Exec DOTS 3hr; Team Activation 2.5hr in groups of ~20-25, max 30, multiple sessions for larger orgs; Team-level DOTS) + 1 strategy playback",
           "duration": "as little as 2 weeks, paced by your team's availability",
@@ -47,7 +47,7 @@
         },
         {
           "key": "phase-1-plus",
-          "name": "Phase 1+ Transformation Cycles",
+          "name": "Build cycles",
           "tagline": "Eight-week cycles. One capability at a time.",
           "format": "sequential 8-week cycles (People / Process / Product)",
           "duration": "8 weeks per cycle",

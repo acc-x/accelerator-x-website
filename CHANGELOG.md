@@ -13,6 +13,30 @@ ever-growing agent-context tax. Nothing is deleted, only relocated.
 
 ## [Unreleased]
 
+### Measurement ([#250](https://github.com/acc-x/accelerator-x-website/issues/250))
+
+- `/what-we-build/` is open to search engines and listed in the sitemap and `llms.txt`; the plain stage names (offer canon v0.17) are approved.
+- Assessment links (footer, article block, quiz band) carry UTM tags and a `data-cta` name, and no longer send `noreferrer`, so both sites can tell where a visit came from.
+- Analytics starts about 2 seconds after load instead of after 15 seconds idle, so short visits are counted.
+- Analytics sends only from the live hostname, and not from a browser with `localStorage.ax_internal` set.
+- Contact enquiries record the traffic source. Campaign tags stay on internal links, so they survive the walk to the form.
+- Form events carry the page path, and a failed send records `form_error`.
+- Analytics runs in PostHog's cookieless mode, so visitors can be counted within a day. The privacy policy says how the identifier is made.
+
+### Visitor journey ([#248](https://github.com/acc-x/accelerator-x-website/issues/248))
+
+- Home is rebuilt around one question, "which of these sounds like your week?", with a system card for each answer (radio buttons and CSS, works with scripts off), a three-picture "one job, then the next, then the business" band, and a shorter run to the contact form.
+- New page `/what-we-build/`: a five-step scroll story drawn by `assets/js/systems-story.js`, the same pictures written into the page at build time, and example jobs that start the contact message. It is `noindex` until approved.
+- "Talk to us" stays in the header at every width, and the header now stays on screen (a fixed `body` height was ending its sticky range after one screen).
+- Contact leads with the job that hurts and says what happens next. Arriving from a system card starts the message from a fixed list of sentences.
+- Public pages say "the roadmap" and "build cycles" in place of phase numbers (offer canon v0.17, proposed).
+- Removed the stock photo carousel and its build pipeline, the star ratings no client had given, and the readiness assessment from the top navigation (still in the footer).
+- Phone fixes: the thank-you stays in view after sending, the contact form comes before "what happens next", the menu scrolls on short screens, header buttons are easier to tap, tablet header links no longer wrap, long hero labels fit their pill, and the Insights subtitle is readable.
+
+### Fixed
+
+- The newsletter form on Insights now loads its script. Without it the address was put in the page URL and nothing was subscribed.
+
 ### Changed
 
 - The Phase 0 guarantee is stated in plain words on the FAQ, How we work, the Company Enablement page and `llms.txt`: cancel after the first session and pay nothing, full refund, keep the material, no questions asked. Contract terms are left to proposals and statements of work. Offer canon v0.16 records the rule (#246).

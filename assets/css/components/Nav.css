@@ -79,6 +79,12 @@
   transition: color var(--dur-base) var(--ease-out);
 }
 .ax-nav__link:hover { color: var(--fg-1); }
+.ax-nav__link { white-space: nowrap; }
+
+/* Tablet portrait: tighter gaps so no link wraps onto a second line. */
+@media (min-width: 768px) and (max-width: 899px) {
+  .ax-nav__bar, .ax-nav__links { gap: var(--space-4); }
+}
 .ax-nav__link[aria-current="page"] { color: var(--action-primary); }
 
 .ax-nav__ext-icon {
@@ -95,11 +101,8 @@
   flex-shrink: 0;
 }
 
-.ax-nav__cta { display: none; }
-
-@media (min-width: 768px) {
-  .ax-nav__cta { display: inline-flex; }
-}
+/* "Talk to us" stays in the bar at every width: it is the one thing a visitor must find. */
+.ax-nav__cta { display: inline-flex; }
 
 /* Hamburger ----------------------------------------------------------------- */
 .ax-nav__hamburger {
@@ -142,6 +145,21 @@
 @media (min-width: 768px) {
   .ax-nav__drawer { display: none !important; }
 }
+
+/* The header is sticky, so on a short screen (a small phone on its side) the menu
+   must scroll inside itself or its last button cannot be reached. */
+.ax-nav__drawer {
+  max-height: calc(100vh - 61px);
+  max-height: calc(100dvh - 61px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* A 44px touch area without changing the size of the header. */
+.ax-nav__hamburger, .ax-nav__cta { position: relative; }
+.ax-nav__hamburger::after, .ax-nav__cta::after { content: ""; position: absolute; }
+.ax-nav__hamburger::after { inset: -5px; }
+.ax-nav__cta::after { inset: -7px -2px; }
 
 .ax-nav__drawer-links {
   display: flex;

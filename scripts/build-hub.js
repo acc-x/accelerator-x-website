@@ -426,6 +426,7 @@ function generateSitemap(articles, siteUrl) {
   const staticPaths = [
     { path: '/', changefreq: 'weekly', priority: '1.0' },
     { path: '/what-we-do/', changefreq: 'monthly', priority: '0.9' },
+    { path: '/what-we-build/', changefreq: 'monthly', priority: '0.9' },
     { path: '/how-we-work/', changefreq: 'monthly', priority: '0.9' },
     ...loadLiveOfferingPaths().map((p) => ({ path: p, changefreq: 'monthly', priority: '0.8' })),
     // Door 2 lane hub — a real indexable money page, but not an offering, so it

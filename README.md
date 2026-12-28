@@ -28,7 +28,7 @@ rendering. Every page is pre-built HTML served directly from the repo root via N
 | Pages | Static HTML from component templates + compiled Tailwind (CLI → committed bundle) + `assets/css/` design tokens |
 | Content Hub | Markdown → static HTML via `scripts/build-hub.js` |
 | Testimonials | JSON → HTML via `scripts/build-testimonials.js` |
-| Hero media | Config-driven cycling via `scripts/build-hero-media.js` |
+| Systems pictures | `assets/js/systems-story.js` draws them, at build time and on scroll |
 | Newsletter capture | Direct JSON POST → `netlify/lib/newsletter-subscribe.js` → Brevo list #9 + Slack `#website-leads` |
 | Lead applications | Apply form POST → `netlify/lib/lead-capture.js` → Airtable CRM + Slack `#website-leads` |
 | Analytics | PostHog (`assets/js/analytics.js`) — cookieless, all pages |
@@ -113,14 +113,6 @@ quality gate commands, managed docs, and session-end push policy).
 ```bash
 npm run dev
 # → http://localhost:5000
-```
-
-### Process new hero images
-
-```bash
-npm run process:hero-images
-# Then:
-npm run build
 ```
 
 ---
@@ -248,7 +240,6 @@ Update `CLAUDE.md` (or the relevant `.claude/rules/` file) when workflow or poli
 | `docs/agent-skills-shared-ops.md` | Shared skills sync model across repos |
 | `docs/PRDs/notification-workflows-prd.md` | Netlify + Slack notification architecture |
 | `docs/PRDs/posthog-behavior-insights-prd.md` | Behaviour analytics rollout plan |
-| `docs/PRDs/PRD-hero-media-library.md` | Hero media library system |
 
 <!-- Session 20260322-211525 logged -->
 

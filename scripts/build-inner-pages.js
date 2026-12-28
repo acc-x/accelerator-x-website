@@ -2,12 +2,13 @@
 
 const fs = require('fs');
 const path = require('path');
-const { resolveComponentTokens, resolveSiteTokens, resolveOfferingTokens } = require('./build-components');
+const { resolveComponentTokens, resolveSiteTokens, resolveOfferingTokens, resolveStillTokens } = require('./build-components');
 
 const ROOT = path.resolve(__dirname, '..');
 
 const PAGES = [
   { template: '_templates/what-we-do.html',  output: 'what-we-do/index.html'  },
+  { template: '_templates/what-we-build.html', output: 'what-we-build/index.html' },
   { template: '_templates/how-we-work.html', output: 'how-we-work/index.html' },
   { template: '_templates/about.html',       output: 'about/index.html'       },
   { template: '_templates/contact.html',     output: 'contact/index.html'     },
@@ -41,7 +42,7 @@ function main() {
 
     const source   = fs.readFileSync(templatePath, 'utf8');
     // Order: component → offering → site, so component partials can carry offering tokens.
-    const resolved = resolveSiteTokens(resolveOfferingTokens(resolveComponentTokens(source)));
+    const resolved = resolveStillTokens(resolveSiteTokens(resolveOfferingTokens(resolveComponentTokens(source))));
 
     if (!fs.existsSync(outputDir)) {
       fs.mkdirSync(outputDir, { recursive: true });
