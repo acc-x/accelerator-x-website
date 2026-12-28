@@ -68,7 +68,7 @@
   </url>
   <url>
     <loc>https://accelerator-x.ai/insights/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -89,6 +89,42 @@
     <lastmod>2026-11-21</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://accelerator-x.ai/insights/articles/check-the-laptops-before-you-book-ai-training.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://accelerator-x.ai/insights/articles/ai-says-its-done-how-do-you-know.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://accelerator-x.ai/insights/articles/anything-you-explain-to-ai-twice-is-a-job-to-save.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://accelerator-x.ai/insights/articles/stop-starting-every-ai-chat-from-zero.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://accelerator-x.ai/insights/articles/which-job-should-you-give-ai-first.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://accelerator-x.ai/insights/articles/which-of-your-price-lists-should-ai-believe.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://accelerator-x.ai/insights/articles/before-you-build-anything-get-the-plan-torn-apart.html</loc>

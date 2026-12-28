@@ -13,6 +13,8 @@ ever-growing agent-context tax. Nothing is deleted, only relocated.
 
 ## [Unreleased]
 
+- Six articles (020 to 025) on giving AI your context, saving repeated jobs, checking its work, choosing a first job, keeping one version of each fact and checking laptops before training. Dated 24 September to 17 December 2026.
+
 ### Changed
 
 - The Phase 0 guarantee is stated in plain words on the FAQ, How we work, the Company Enablement page and `llms.txt`: cancel after the first session and pay nothing, full refund, keep the material, no questions asked. Contract terms are left to proposals and statements of work. Offer canon v0.16 records the rule (#246).
