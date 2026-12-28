@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: 11 November 2026
+Last updated: 28 December 2026
 
 This Privacy Policy explains how Accelerator X Ltd (“Accelerator X”, “we”, “us”, or “our”) collects, uses, stores, and protects personal data when you visit our website, submit an enquiry, subscribe to our communications, or otherwise interact with us.
 
@@ -62,7 +62,7 @@ Under UK data protection law, we rely on one or more of the following lawful bas
 
 ## 6. Analytics, cookies, and similar technologies
 
-We do not use cookies for analytics, advertising, or tracking. Our on-site analytics tool (PostHog) runs in cookieless mode — it does not write cookies or use browser storage, and it does not use a persistent identifier to track you across visits.
+We do not use cookies for analytics, advertising, or tracking. Our on-site analytics tool (PostHog) runs in cookieless mode — it does not write cookies or use browser storage. To count visitors, PostHog creates an anonymous identifier from your IP address, browser details, our website address and the date. It links the pages you view on one day, changes the next day, and is not used to identify you. Your IP address is not stored with this analytics data.
 
 Loading website fonts from Google's font CDN sends a request to Google's servers as part of displaying the page, but this does not set a cookie.
 

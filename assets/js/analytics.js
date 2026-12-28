@@ -70,9 +70,12 @@ const initPostHog = () => {
     autocapture: false,
     disable_session_recording: true,
     disable_surveys: true,
-    // Cookieless: memory-only persistence means no cookies/localStorage, so no consent
-    // banner is required (Andy, 2026-06-27). Trade-off: no cross-page/-session user
-    // stitching — aggregate event counts and same-page funnels still work.
+    // Cookieless, so no consent banner is required (Andy, 2026-06-27). "always" has PostHog
+    // derive a visitor ID on its server from the day, IP address, browser and host, so one
+    // day's visits can be counted and joined up with nothing kept in the browser. It needs
+    // "Enable cookieless tracking" in the project settings, or every event is discarded.
+    // persistence stays memory-only so nothing is stored even if the mode is ever ignored.
+    cookieless_mode: "always",
     persistence: "memory",
   });
 };

@@ -78,6 +78,10 @@ test('analytics starts about two seconds after load on the live site', () => {
   assert.deepEqual(page.timers.map((t) => t.ms), [2000]);
   page.timers[0].fn();
   assert.equal(page.loaded.length, 1);
+  // The snippet holds init() arguments here until the real library arrives.
+  const [, options] = page.window.posthog._i[0];
+  assert.equal(options.cookieless_mode, 'always');
+  assert.equal(options.persistence, 'memory');
   page.fire('scroll');
   assert.equal(page.loaded.length, 1, 'a later interaction must not start it twice');
 });

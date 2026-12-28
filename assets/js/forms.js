@@ -108,6 +108,10 @@
       if (!leadSuccess) return;
       leadSuccess.classList.remove('hidden');
       leadSuccess.classList.add('is-visible');
+      // Hiding a long form shortens the page under the visitor, which on a phone leaves the
+      // thank-you above the screen: they see the footer and cannot tell it was sent.
+      const box = leadSuccess.getBoundingClientRect();
+      if (box.top < 80 || box.bottom > window.innerHeight) leadSuccess.scrollIntoView({ block: 'center' });
       const icon = leadSuccess.querySelector('.material-symbols-outlined');
       if (icon) {
         icon.animate(
