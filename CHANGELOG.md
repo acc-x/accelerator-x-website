@@ -15,6 +15,7 @@ ever-growing agent-context tax. Nothing is deleted, only relocated.
 
 ### Measurement ([#250](https://github.com/acc-x/accelerator-x-website/issues/250))
 
+- `/what-we-build/` is open to search engines and listed in the sitemap and `llms.txt`; the plain stage names (offer canon v0.17) are approved.
 - Assessment links (footer, article block, quiz band) carry UTM tags and a `data-cta` name, and no longer send `noreferrer`, so both sites can tell where a visit came from.
 - Analytics starts about 2 seconds after load instead of after 15 seconds idle, so short visits are counted.
 - Analytics sends only from the live hostname, and not from a browser with `localStorage.ax_internal` set.

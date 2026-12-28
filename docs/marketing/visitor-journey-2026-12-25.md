@@ -1,6 +1,6 @@
 # Visitor journey: from a post, a search or a referral to a conversation
 
-Status: proposed in [#248](https://github.com/acc-x/accelerator-x-website/issues/248), not yet approved. Nothing here is live until the pull request is merged.
+Status: approved on 28 December 2026 ([#248](https://github.com/acc-x/accelerator-x-website/issues/248)).
 
 ## The one story
 
