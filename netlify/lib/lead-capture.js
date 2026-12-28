@@ -178,6 +178,13 @@ exports.handler = async (event, context) => {
       .filter(Boolean);
     const interestRaw = interestRawList.join(',');
     const source = safeTrim(data.source || '', 200);
+    // Where the enquiry came from (sourceFromPage in forms.js). Hostile like every other
+    // field: known keys only, each cut short.
+    const traffic = ['page', 'utm_source', 'utm_medium', 'utm_campaign', 'referrer']
+      .map((key) => [key, safeTrim(data.traffic?.[key], 200)])
+      .filter(([, value]) => value)
+      .map(([key, value]) => `${key}=${value}`)
+      .join(' · ');
     const consentGiven = data.consent_given === true;
     // Airtable's Consent Timestamp is a dateTime field — an unparseable value 422s the
     // ENTIRE record (#106, the same failure class #95 fixed, on the GDPR field #95
@@ -292,6 +299,15 @@ exports.handler = async (event, context) => {
       });
     }
 
+    if (traffic) {
+      // Cut for the same reason as the problem text below: escaping grows it, and a section
+      // Slack rejects would lose the lead.
+      slackMessage.blocks.push({
+        type: 'section',
+        text: { type: 'mrkdwn', text: `*Came from:*\n${escapeSlack(traffic)}`.slice(0, 2800) }
+      });
+    }
+
     // Add problem block if present
     if (problem) {
       // Slack rejects a section whose text is over 3,000 characters, and escaping (& to &amp;)
@@ -360,6 +376,7 @@ exports.handler = async (event, context) => {
           ...(interestForAirtable.length ? { 'Service Interest': interestForAirtable } : {}),
           Notes: [
             source ? `Source detail: ${source}` : '',
+            traffic ? `Came from: ${traffic}` : '',
             problem ? `Trying to solve: ${problem}` : '',
             ...unmappedSelects,
             consentTimestampRejected ? `Consent timestamp (rejected, server time used): ${consentTimestampRaw}` : ''
