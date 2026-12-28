@@ -14,7 +14,7 @@ next_article_title: "Before You Build Anything, Get the Plan Torn Apart"
 
 ## Why can't you take an AI assistant's word that a job is done?
 
-Because the reply tells you what it meant to do, and that isn't always what happened. In the second week of our current bootcamp cohort, a leader's assistant told them it had saved a document. It hadn't. When they asked again, it said so.
+Because the reply tells you what it meant to do, and that isn't always what happened. An assistant can tell you it has saved a document when it hasn't, and only admit it when you ask again.
 
 The assistant wasn't being devious. It wrote a confident, well-formed sentence about a job, and the sentence was wrong. It sounds just as sure when it has done the work as when it hasn't, so its tone tells you nothing. Anyone who has run a team knows the human version: the status report marked "complete" about something that wasn't, written in good faith, with nobody looking underneath.
 

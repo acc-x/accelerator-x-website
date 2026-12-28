@@ -34,7 +34,7 @@ Full article, with an example method: [Anything you have explained to AI twice i
 
 ## 3. AI says it's done. How do you know? (Toby)
 
-In the second week of our current cohort, a leader's AI assistant told them it had saved a document. It hadn't, and when asked again, it said so.
+An assistant can tell you it has saved a document when it hasn't, and only admit it when you ask again.
 
 Anyone who has run a team knows the pattern from a status report marked "complete". The rule that fixes it is the oldest one in delegation: before you rely on the report, look at the thing.
 
