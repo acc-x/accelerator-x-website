@@ -13,6 +13,10 @@ ever-growing agent-context tax. Nothing is deleted, only relocated.
 
 ## [Unreleased]
 
+### Status record
+
+- Added `docs/website-status.md`: what is live, what changed and why, and what is not live.
+
 ### Measurement ([#250](https://github.com/acc-x/accelerator-x-website/issues/250))
 
 - `/what-we-build/` is open to search engines and listed in the sitemap and `llms.txt`; the plain stage names (offer canon v0.17) are approved.
@@ -26,10 +30,10 @@ ever-growing agent-context tax. Nothing is deleted, only relocated.
 ### Visitor journey ([#248](https://github.com/acc-x/accelerator-x-website/issues/248))
 
 - Home is rebuilt around one question, "which of these sounds like your week?", with a system card for each answer (radio buttons and CSS, works with scripts off), a three-picture "one job, then the next, then the business" band, and a shorter run to the contact form.
-- New page `/what-we-build/`: a five-step scroll story drawn by `assets/js/systems-story.js`, the same pictures written into the page at build time, and example jobs that start the contact message. It is `noindex` until approved.
+- New page `/what-we-build/`: a four-step scroll story drawn by `assets/js/systems-story.js`, the same pictures written into the page at build time, and example jobs that start the contact message. Released and open to search engines on 28 December.
 - "Talk to us" stays in the header at every width, and the header now stays on screen (a fixed `body` height was ending its sticky range after one screen).
 - Contact leads with the job that hurts and says what happens next. Arriving from a system card starts the message from a fixed list of sentences.
-- Public pages say "the roadmap" and "build cycles" in place of phase numbers (offer canon v0.17, proposed).
+- Public pages say "the roadmap" and "build cycles" in place of phase numbers (offer canon v0.17).
 - Removed the stock photo carousel and its build pipeline, the star ratings no client had given, and the readiness assessment from the top navigation (still in the footer).
 - Phone fixes: the thank-you stays in view after sending, the contact form comes before "what happens next", the menu scrolls on short screens, header buttons are easier to tap, tablet header links no longer wrap, long hero labels fit their pill, and the Insights subtitle is readable.
 
@@ -882,7 +886,7 @@ _Pre-v2 release history (`0.1.0`–`1.0.0`, Feb–Mar 2026) moved to
 [#80](https://github.com/acc-x/accelerator-x-website/issues/80). Project started: February 2026._
 
 <!-- SESSION_PROTOCOL:START -->
-- Session ID: 20261214-115932
-- Updated: 2026-12-14T11:59:36.108Z
+- Session ID: 20261230-200522
+- Updated: 2026-12-30T19:05:25.583Z
 - Mode: write
 <!-- SESSION_PROTOCOL:END -->

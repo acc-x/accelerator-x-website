@@ -20,11 +20,13 @@
 
 ## Current State
 
-**Active track:** `rebuild/v2` — full visual + structural rebuild from design handoff.
+**Website as of 2026-12-30: [`docs/website-status.md`](docs/website-status.md) is the answer to "where are we?".** Read it first. The visitor journey released on 28 December is live; check with Andy before building further on it. Where older notes below disagree with that file, the file wins.
+
+**History:** the `rebuild/v2` rebuild went live on 2026-07-14.
 - Build plan: `docs/design_handoff_website_rebuild/README.md` · design system: `…/design-system/DESIGN.md` · wireframes: `…/wireframes/`
 - Built through Phase 2 Wave D + Phase 3 page assembly (4 inner pages live: `/what-we-do`, `/how-we-work`, `/about`, `/contact`). Component-level detail in `CHANGELOG.md` + `.claude/sessions/`.
 
-**Last session:** 2026-12-14 — Removed the six retired Aptos files and their legacy rules, kept Figtree and system text in place, and added a regression check for font assets, CSS and built pages.
+**Last session:** 2026-12-30 — Recorded what is live on the website, what changed in December and why, in docs/website-status.md; check with Andy before building further on the 28 December journey.
 
 **Earlier (2026-10-15):** Shipped the on-page cohort application (#172, PR #181, live on production): applicants apply in a pop-up on /what-we-do/leadership-cohort/ and land in Airtable Coaching Enrollments with consent and C4/C3 survey questions, plus a Slack ping; general apply form signposts to it (#177); C3 dates aligned to Toby's brochure (#178).
 
@@ -118,6 +120,10 @@ v2 shipped as **one full cutover, not piecemeal** — `main` was fast-forwarded 
 7. **Offer** (optional, human-in-the-loop) to post a short **exec summary** (Shipped / Why it matters / Next + preview link) to Slack `#ax-business-building` — confirm before posting. Detail: `.claude/rules/session.md §Exec summary to Slack`.
 
 ## Next Session Priorities
+
+1. **Website:** check with Andy before building further on the 28 December journey. Read [`docs/website-status.md`](docs/website-status.md) first.
+
+## Historical priorities (v2 launch, done July 2026)
 
 > **North star (Andy, 2026-06-08): ship a *working, honest* v2 soon — zero clangers.** Fabricated content is the #1 unacceptable clanger.
 > **Mandate (Andy, 2026-06-16): get v2 LIVE — even if imperfect. Ship over polish.** Work the [🚀 v2 Launch Board (#77)](https://github.com/andy-carroll/accelerator-x-website/issues/77) — the single ship checklist.

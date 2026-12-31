@@ -35,6 +35,8 @@ Every page keeps "Talk to us" in the header at every width.
 
 ## To go live
 
+Released on 28 December 2026. For the current state, see [website status](../website-status.md).
+
 1. Founders approve the story, the plain stage names (offer canon v0.17) and the header order.
 2. In `_templates/what-we-build.html`, change `noindex, follow` to `index, follow`.
 3. Add `/what-we-build/` to the sitemap source and to `llms.txt`, then `npm run build`.
